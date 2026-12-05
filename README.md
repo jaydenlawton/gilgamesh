@@ -13,7 +13,7 @@ npm run dev
 
 Open the localhost URL printed by Vite (normally http://localhost:5173). Click **Enter the forest**. Sound is optional and starts only after clicking Sound.
 
-A/D or arrows: move. Space/W/↑: jump (release early for a shorter jump). E: talk. X: strike. J: notes. Escape: pause. Touch buttons appear on touch devices. Dialogue choices use buttons. Follow Enkidu's advice during the guardian encounter.
+A/D or arrows: move. Space/W/↑: jump (release early for a shorter jump). E: talk. X: strike. J: controls/sources. E beside Enkidu’s light: call Shamash. Escape: pause. Touch buttons appear on touch devices. Dialogue choices use buttons. Follow Enkidu's advice during the guardian encounter.
 
 ## Development
 
@@ -31,6 +31,8 @@ See [the full implementation and handoff report](docs/IMPLEMENTATION_REPORT.md),
 ## Publishing
 
 `npm run build` creates `dist/`. Serve that directory on a static host. Vite uses relative asset paths so the build works under a repository subpath as well as at a domain root. For itch.io, zip the **contents** of `dist/` with index.html at the ZIP root and upload as HTML5.
+
+See [revision 2 changes and quotation sources](docs/REVISION_2.md).
 
 No multiplayer, backend, analytics, AI dialogue, Nintendo assets, or external fonts are included. Progress is stored locally on this browser/device. It is not a cloud save.
 

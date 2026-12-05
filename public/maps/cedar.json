@@ -11,7 +11,7 @@
   "type": "map",
   "version": "1.10",
   "nextlayerid": 3,
-  "nextobjectid": 14,
+  "nextobjectid": 37,
   "layers": [
     {
       "id": 1,
@@ -28,18 +28,6 @@
           "x": 0,
           "y": 465,
           "width": 850,
-          "height": 120,
-          "rotation": 0,
-          "visible": true,
-          "type": "ground",
-          "properties": []
-        },
-        {
-          "id": 2,
-          "name": "far bank",
-          "x": 1150,
-          "y": 465,
-          "width": 1800,
           "height": 120,
           "rotation": 0,
           "visible": true,
@@ -128,6 +116,90 @@
           "rotation": 0,
           "visible": true,
           "type": "bridge",
+          "properties": []
+        },
+        {
+          "id": 30,
+          "name": "forest bank",
+          "type": "ground",
+          "x": 1150,
+          "y": 465,
+          "width": 310,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 31,
+          "name": "forest bank",
+          "type": "ground",
+          "x": 1580,
+          "y": 465,
+          "width": 320,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 32,
+          "name": "forest bank",
+          "type": "ground",
+          "x": 2030,
+          "y": 465,
+          "width": 300,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 33,
+          "name": "forest bank",
+          "type": "ground",
+          "x": 2470,
+          "y": 465,
+          "width": 480,
+          "height": 120,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 34,
+          "name": "thorn roots",
+          "type": "hazard",
+          "x": 1690,
+          "y": 445,
+          "width": 75,
+          "height": 20,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 35,
+          "name": "thorn roots",
+          "type": "hazard",
+          "x": 2100,
+          "y": 445,
+          "width": 90,
+          "height": 20,
+          "rotation": 0,
+          "visible": true,
+          "properties": []
+        },
+        {
+          "id": 36,
+          "name": "thorn roots",
+          "type": "hazard",
+          "x": 2530,
+          "y": 445,
+          "width": 65,
+          "height": 20,
+          "rotation": 0,
+          "visible": true,
           "properties": []
         }
       ]

@@ -1,10 +1,12 @@
 # Cedar Forest: implementation and teammate handoff
 
+Current build: revision 2. See [REVISION_2.md](REVISION_2.md) for the animation, difficulty, interaction, quotation, and test changes.
+
 ## 1. What is delivered
 
-One complete Cedar Forest episode: title screen → opening exchange → exploration → Enkidu's bridge assistance → forest traversal → guardian briefing → three-hit Humbaba encounter → branching plea → fixed aftermath → personalized reflection. Local checkpoints, continue, pause, optional synthesized sound, field notes, and touch controls are included.
+One complete Cedar Forest episode: title screen → opening exchange → exploration → Enkidu's bridge assistance → forest traversal → guardian briefing → six-hit, two-phase Humbaba encounter → branching plea → playable cedar-door aftermath. Local checkpoints, continue, pause, optional synthesized sound, controls/source panel, and touch controls are included.
 
-The intended session is approximately 5–8 minutes, a design estimate rather than a measured audience average. The original nine-episode proposal remains the larger project; this build implements only the Cedar Forest.
+The intended session is approximately 8–12 minutes, a design estimate rather than a measured audience average. The original nine-episode proposal remains the larger project; this build implements only the Cedar Forest.
 
 Visual direction: illustrated forest silhouettes, layered parallax, pale sun, atmospheric shafts, drifting motes, subdued green/gold palette, original geometric character art, serif editorial typography, and a restrained HTML interface. This takes simple side-scrolling movement from the Mario reference, not Nintendo imagery or music.
 
@@ -44,6 +46,7 @@ Exact transitive dependency versions are in package-lock.json. Runtime license c
 | `src/main.ts` | Phaser scene, art construction, movement, checkpoints, companion, guardian, UI wiring |
 | `src/narrative.ts` | Reusable Ink-to-HTML adapter; reads speaker tags and renders choices |
 | `src/audio.ts` | Reusable opt-in synthesized soundscape |
+| `src/presentation.ts` | Articulated character animation and reusable particle/slash/wind effects |
 | `src/style.css` | Responsive title, HUD, dialogue, notes, ending, controls |
 | `story/cedar.ink` | Human-editable original narrative |
 | `public/cedar.json` | Compiled narrative, committed for reproducible builds |
@@ -56,13 +59,13 @@ Exact transitive dependency versions are in package-lock.json. Runtime license c
 
 ## 4. Runtime architecture
 
-The Phaser scene owns spatial/gameplay state. Ink owns dialogue and the selected reflection. `talk(knot, callback)` stops the player and pauses physics; `Narrative` advances the passage using HTML buttons; completion resumes physics and invokes the callback. The bridge is created after its conversation; the guardian encounter begins after its briefing; the plea begins after three valid attacks during recovery.
+The Phaser scene owns spatial/gameplay state. Ink owns dialogue and the selected reflection. `talk(knot, callback)` stops the player and pauses physics; `Narrative` advances the passage using HTML buttons; completion resumes physics and invokes the callback. The bridge choice creates either separated stepping beams, or requires an axe strike to fell a tree into a continuous bridge; the guardian encounter begins after its briefing; the plea begins after six valid attacks during wind-assisted openings.
 
-The scene's phases are `entry`, `crossed`, `battle`, and `plea`, followed by completion. Saves store `entry`, `bridge`, `arena`, or `complete` plus the response string. Resume returns to a safe checkpoint, not an exact mid-dialogue or mid-combat frame. Storage errors are tolerated so private browsing does not break play.
+The scene's phases are `entry`, `crossed`, `battle`, and `plea`, followed by completion. Saves store `entry`, `bridge`, `arena`, or `complete`, the response, the serialized Ink state, and visited conversation flags. Revision 2 uses a new save key so older saves cannot skip its interactions. Resume returns to a safe checkpoint, not an exact mid-dialogue or mid-combat frame. Storage errors are tolerated so private browsing does not break play.
 
 The controller adds acceleration, braking, a 100 ms coyote window, 130 ms jump buffering, and variable jump height on top of Arcade Physics. These are custom gameplay code, not an imported controller. Rectangular collision geometry keeps traversal understandable. Enkidu uses a simple scripted follow/assistance routine, not general pathfinding.
 
-The boss cycle is idle → one-second warning → moving ground shockwave → 2.5-second vulnerable recovery. X only damages Humbaba within 140 world units during recovery. Player hits have a 1.3-second invulnerability interval. Three player hits reset the encounter; falling returns to the checkpoint. The guardian is intentionally simple so the literary interaction is the destination.
+The boss cycle is idle → raised-arm warning → root wave → regroup with Enkidu → E to invoke Shamash → 1.8-second opening. Six hits are required. At three remaining health, the guardian emits two staggered waves and drops a branch on the marked player position. The player must move out of the mark. Three player hits reset the encounter; falling returns to the checkpoint. Narrative discussions are attached to the first invocation and to the plea, so combat mechanics teach dependence and conflicting divine authority.
 
 ## 5. Authoring another episode
 
@@ -92,9 +95,9 @@ Separate episode branches reduce conflicts in `main.ts`. Extract a shared menu/c
 
 ## 6. Literary and design decisions
 
-All dialogue is original paraphrase and should not be cited as a translation. Invented bridge assistance turns friendship into a mechanic. The guardian battle presents power as effective; the plea interrupts that confidence. Three responses (listen, defer to Enkidu, seek fame) change the final reflection, **not the epic's outcome**. The UI states this explicitly. The ending avoids implying that a different button could save Humbaba in this adaptation.
+Most dialogue is original adaptation; three short fragments are explicitly marked quotations. See the revision guide for exact sources and the distinction between Helle’s book translation and a modified scholarly rendering. Invented bridge assistance turns friendship into a mechanic. The guardian battle presents power as effective; the plea interrupts that confidence. Three responses (listen, defer to Enkidu, seek fame) change later conversations, **not the epic's outcome**. The UI states this explicitly. The ending avoids implying that a different button could save Humbaba in this adaptation.
 
-The field notes connect friendship, ambition, and violence to Tablet V but deliberately do not invent page or line numbers. Before submission, add the assigned translator/edition and precise references for: encouragement on the journey, the fight, Humbaba's plea, Enkidu's urging, and the cutting of cedars. Review paraphrases against that edition. The custom combat and crossing belong in the artist's statement as interpretive decisions.
+The old explanatory field notes and final essay have been removed. Conversations at the crossing, forest, dream stop, Shamash invocation, plea, and cedar door carry the interpretation. The supplied I–VI / VII–XII packets informed these interactions; they are not primary text. Source tags distinguish verified fragments from invented dialogue. The custom combat and crossing belong in the artist’s statement as interpretive decisions.
 
 ## 7. Accessibility and presentation
 
@@ -111,8 +114,8 @@ The requested environment-local preview encountered isolated command networking:
 ### Final validation results
 
 - `npm run build`: passed (TypeScript and Vite production build).
-- `npm test`: 3 tests passed, including all three plea responses and safe checkpoint map checks.
-- `npm run test:browser`: passed in headless Chromium. Covered boot, actual keyboard movement, E interactions, bridge creation, arena start, journal open/close, valid boss-hit transition into Ink, ending, reload, and save/resume. No browser exceptions observed.
+- `npm test`: 5 tests passed, including all three plea responses and safe checkpoint map checks.
+- `npm run test:browser`: passed in headless Chromium. Covered boot, actual keyboard movement, E interactions, bridge creation, arena start, journal open/close, valid boss-hit transition into Ink, ending, reload, save/resume, both crossing choices, phase-two hazards, encounter reset, and pause freeze. No browser exceptions observed.
 - Title and gameplay screenshots were inspected; fixed background depth ordering and adjusted the arena camera to frame the guardian.
 - Browser smoke uses programmatic positioning and vulnerable-state setup for faster encounter testing. It is not an unassisted start-to-finish gameplay test.
 - Formatting: Prettier 3.5.3 run as a one-time development tool (not part of runtime).

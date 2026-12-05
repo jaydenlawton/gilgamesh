@@ -29,6 +29,14 @@ export class Soundscape {
     );
     return this.enabled;
   }
+  quiet() {
+    if (this.context && this.bus)
+      this.bus.gain.setTargetAtTime(
+        this.enabled ? 0.2 : 0,
+        this.context.currentTime,
+        1.5,
+      );
+  }
   note(f = 330) {
     if (!this.enabled || !this.context) return;
     const o = this.context.createOscillator(),

@@ -13,4 +13,4 @@ Retain package-provided LICENSE and copyright notices when redistributing depend
 
 The project's application code, illustrations, story paraphrases, and synthesized audio were created for this repository. No third-party art, music, fonts, or Mario/Nintendo material is included. Kenney was researched but its download was blocked, so it was NOT used. The official Phaser template and examples informed framework selection, but the repository was authored independently rather than cloned from that template. Tiled is an external authoring tool/file format; its application code is not embedded. Inky is optional and is not bundled.
 
-The literary work is the source of the adaptation; no modern translation was copied. Exact edition-specific references remain an editorial task for the team.
+The literary work is the source of the adaptation; three brief attributed translation fragments are included for close reading (see docs/REVISION_2.md). All other dialogue is original adaptation. Exact edition-specific references remain an editorial task for the team.
