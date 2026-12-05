@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111f21" />
+    <title>Gilgamesh · The Cedar Forest</title>
+  </head>
+  <body>
+    <div class="shell">
+      <header>
+        <a class="wordmark" href="./"
+          >GILGAMESH<span>AN INTERACTIVE EPIC</span></a
+        >
+        <nav>
+          <button id="journal">Field notes <kbd>J</kbd></button
+          ><button id="sound" aria-pressed="false">Sound off</button
+          ><button id="pause">Pause</button>
+        </nav>
+      </header>
+      <main>
+        <div class="chapter">
+          <span>TABLET V / EPISODE 04</span
+          ><span>POWER · FRIENDSHIP · CONSEQUENCE</span>
+        </div>
+        <section id="stage" aria-label="Cedar Forest game">
+          <div id="game"></div>
+          <div class="hud">
+            <span id="objective">Enter the Cedar Forest</span
+            ><span id="health" aria-label="Resolve">◆ ◆ ◆</span>
+          </div>
+          <div id="prompt"></div>
+          <div id="cover" class="overlay">
+            <div class="intro">
+              <span class="eyebrow">BEYOND THE WALLS OF URUK</span>
+              <h1>The Cedar<br /><em>Forest.</em></h1>
+              <p>
+                Two friends. A name that might outlive them.<br />A forest that
+                does not belong to them.
+              </p>
+              <button id="start" class="primary">
+                Enter the forest <span>→</span></button
+              ><button id="resume" hidden>Continue your journey</button
+              ><small>5–8 MINUTES · HEADPHONES OPTIONAL</small>
+            </div>
+          </div>
+          <div id="dialogue" class="dialogue" hidden>
+            <span id="speaker" class="eyebrow"></span>
+            <p id="line"></p>
+            <div id="choices"></div>
+          </div>
+          <div id="modal" class="overlay panel-overlay" hidden>
+            <article>
+              <button id="close" class="close">Close ×</button>
+              <div id="modal-content"></div>
+            </article>
+          </div>
+          <div id="ending" class="overlay" hidden>
+            <div class="end-card">
+              <span class="eyebrow">THE FOREST REMEMBERS</span>
+              <h2>A name.<br />At what cost?</h2>
+              <p id="ending-text"></p>
+              <button id="reflect" class="primary">
+                Read the field notes →</button
+              ><button id="restart">Walk the forest again</button>
+            </div>
+          </div>
+        </section>
+        <footer>
+          <span
+            ><kbd>A</kbd><kbd>D</kbd> move <kbd>SPACE</kbd> jump
+            <kbd>E</kbd> interact <kbd>X</kbd> strike</span
+          ><span>GILGAMESH & ENKIDU <i>—</i> THE CEDAR FOREST</span>
+        </footer>
+        <div class="touch">
+          <button data-key="left">←</button><button data-key="right">→</button
+          ><button data-key="jump">Jump</button
+          ><button data-key="interact">Talk</button
+          ><button data-key="attack">Strike</button>
+        </div>
+      </main>
+      <aside class="caption">
+        <span>01 — THE PURSUIT OF A NAME</span>
+        <p>
+          Walk with Enkidu into the domain of Humbaba, guardian of the
+          cedars.<br />Explore what victory leaves behind.
+        </p>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
