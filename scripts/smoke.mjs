@@ -4,7 +4,7 @@ import serverChromium from "@sparticuz/chromium";
 import { createServer } from "vite";
 fs.mkdirSync("test-results", { recursive: true });
 const server = await createServer({
-  server: { host: "127.0.0.1", port: 5174 },
+  server: { host: "127.0.0.1", port: 5174, watch: null, hmr: false },
 });
 await server.listen();
 const browser = await chromium.launch({
@@ -34,10 +34,10 @@ try {
       .then((s) => s.includes("Direct quotation")))
   )
     throw Error("Quotation attribution missing");
-  if (!(await page.evaluate(() => window.cedar().textures.exists("kenney-world"))))
-    throw Error("Environment atlas missing");
-  if (!(await page.locator("#portrait").getAttribute("style")).includes("svg"))
-    throw Error("Shared pixel badge missing");
+  if (!(await page.evaluate(() => window.cedar().textures.exists("layer-cedar-world"))))
+    throw Error("Painted forest missing");
+  if (!(await page.locator("#portrait").getAttribute("style")).includes("data:image/png"))
+    throw Error("Painted dialogue portrait missing");
   async function checkDialogueAbove() {
     const boxes = await page.evaluate(() => {
       const dock = document.querySelector("#dialogue-dock").getBoundingClientRect();
@@ -89,11 +89,11 @@ try {
   // Sample grounded walking on the safe arena approach, clear of thorns.
   await warp(2710);
   await page.keyboard.down("d"); await page.waitForTimeout(170);
-  const pose1 = await page.evaluate(() => window.cedar().rig.leftLeg.rotation);
+  const pose1 = await page.evaluate(() => window.cedar().rig.sprite.frame.name);
   await page.waitForTimeout(130);
-  const pose2 = await page.evaluate(() => window.cedar().rig.leftLeg.rotation);
+  const pose2 = await page.evaluate(() => window.cedar().rig.sprite.frame.name);
   await page.keyboard.up("d");
-  if (pose1 === pose2) throw Error("Walk rig frozen");
+  if (pose1 === pose2) throw Error("Walk animation frozen");
   await warp(2700);
   await key("e");
   await page.locator("#dialogue").waitFor({ state: "visible" });

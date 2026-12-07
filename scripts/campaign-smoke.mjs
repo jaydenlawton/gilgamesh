@@ -4,7 +4,7 @@ import { chromium } from '@playwright/test';
 import serverChromium from '@sparticuz/chromium';
 import { createServer } from 'vite';
 fs.mkdirSync('test-results', { recursive: true });
-const server = await createServer({ server: { host: '127.0.0.1', port: 5176 } });
+const server = await createServer({ server: { host: '127.0.0.1', port: 5176, watch: null, hmr: false } });
 await server.listen();
 const browser = await chromium.launch({ executablePath: process.platform === 'linux' ? await serverChromium.executablePath() : undefined, headless: true, args: process.platform === 'linux' ? serverChromium.args : [] });
 try {
@@ -15,7 +15,7 @@ try {
   await page.waitForFunction(() => window.chapter?.()?.player);
   assert.equal(await page.locator('#episode-select option').count(), 10);
   async function key(k, ms = 90) { await page.keyboard.down(k); await page.waitForTimeout(ms); await page.keyboard.up(k); await page.waitForTimeout(60); }
-  async function warp(x, y = 410) { await page.evaluate(({x,y}) => window.chapter().player.setPosition(x,y).setVelocity(0).setAccelerationX(0), {x,y}); await page.waitForTimeout(120); }
+  async function warp(x, y = 410) { await page.evaluate(({x,y}) => { window.chapter().player.setPosition(x,y).setVelocity(0).setAccelerationX(0); }, {x,y}); await page.waitForTimeout(120); }
   async function talk() {
     for (let n = 0; n < 40; n++) {
       if (await page.locator('#dialogue').isHidden()) return;
@@ -102,9 +102,9 @@ try {
   assert.equal(await page.evaluate(() => window.chapter().bread.length), 7);
   await talk(); await finished(8);
 
-  await start(9); await warp(600,380);
+  await start(9); await warp(650,440);
   assert.equal(await page.evaluate(() => window.chapter().swim), true);
-  await warp(650,430); assert.equal(await page.evaluate(() => window.chapter().collected), 1);
+  await key('s', 850); assert.equal(await page.evaluate(() => window.chapter().collected), 1);
   await speak(940); assert.equal(await page.evaluate(() => window.chapter().checkpoint), 940); await warp(940); await key('e');
   assert.equal(await page.evaluate(() => window.chapter().phase), 3);
   await key('x'); assert.equal(await page.evaluate(() => window.chapter().phase), 3);

@@ -3,34 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111f21" />
-    <title>Gilgamesh / Ten Episodes</title>
+    <meta name="theme-color" content="#16111a" />
+    <title>Gilgamesh</title>
   </head>
   <body>
     <div class="shell">
       <header>
-        <a class="wordmark" href="./"
-          >GILGAMESH<span>A SMALL GAME IN TEN EPISODES</span></a
-        >
+        <a class="wordmark" href="./" aria-label="Gilgamesh">
+          <span class="cuneiform" aria-hidden="true">𒀭𒄑𒂆𒈦</span>
+          <span class="name">Gilgamesh</span>
+        </a>
         <nav>
-          <button id="journal">Controls & sources <kbd>J</kbd></button
-          ><button id="sound" aria-pressed="false">Sound off</button
-          ><button id="pause">Pause</button>
+          <button id="journal" title="Controls and sources (J)">Sources</button>
+          <button id="sound" aria-pressed="true">Sound on</button>
+          <button id="pause">Pause</button>
         </nav>
       </header>
       <main>
         <div class="episode-menu">
-          <label for="episode-select">EPISODE</label><select id="episode-select"></select>
-          <button id="next-episode">NEXT &gt;</button><span id="progress"></span>
-        </div>
-        <div class="chapter">
-          <span id="chapter-title">TABLET I / EPISODE 01</span
-          ><span id="chapter-theme">POWER / RESPONSIBILITY</span>
+          <label for="episode-select">Tablet</label>
+          <select id="episode-select"></select>
+          <button id="next-episode">Next</button>
+          <span id="progress"></span>
         </div>
         <section id="dialogue-dock" aria-label="Conversation">
-          <div class="dialogue-idle"><span id="idle-title" class="eyebrow">THE KING OF URUK</span><p id="idle-text">ARROWS: MOVE / SPACE: JUMP / E: SPEAK / X: STRENGTH</p></div>
+          <div class="dialogue-idle">
+            <span id="chapter-title" class="eyebrow"></span>
+            <p id="idle-title"></p>
+            <p id="idle-text"></p>
+          </div>
           <div id="dialogue" class="dialogue" aria-live="polite" hidden>
-            <span id="speaker" class="eyebrow"></span>
+            <span id="speaker" class="speaker"></span>
             <p id="line"></p>
             <div id="choices"></div>
           </div>
@@ -38,56 +41,46 @@
         <section id="stage" aria-label="Gilgamesh game">
           <div id="game"></div>
           <div class="hud">
-            <span id="objective">Enter the Cedar Forest</span
-            ><span id="health" aria-label="Resolve">◆ ◆ ◆</span>
+            <span id="objective"></span>
+            <span id="health" aria-label="Resolve 3 of 3"><i class="heart"></i><i class="heart"></i><i class="heart"></i></span>
           </div>
-          <div id="prompt"></div>
+          <div id="banner" hidden></div>
+          <div id="prompt" hidden></div>
+          <div id="location"><small></small><strong></strong></div>
           <div id="cover" class="overlay">
             <div class="intro">
-              <span class="eyebrow">GILGAMESH / AN INTERACTIVE EPIC</span>
-              <h1>The Cedar<br /><em>Forest.</em></h1>
-              <p>
-                Two friends. A name that might outlive them.<br />A forest that
-                does not belong to them.
-              </p>
-              <button id="start" class="primary">
-                Enter the forest <span>→</span></button
-              ><button id="resume" hidden>Continue your journey</button
-              ><small>KEYBOARD OR TOUCH / SOUND OPTIONAL</small>
+              <span id="cover-tablet" class="eyebrow"></span>
+              <h1 id="cover-title"></h1>
+              <p id="cover-text"></p>
+              <button id="start" class="primary">Begin</button><button id="resume" hidden>Continue</button>
             </div>
           </div>
           <div id="modal" class="overlay panel-overlay" hidden>
             <article>
-              <button id="close" class="close">Close ×</button>
+              <button id="close" class="close" aria-label="Close">Close</button>
               <div id="modal-content"></div>
             </article>
           </div>
           <div id="ending" class="overlay" hidden>
             <div class="end-card">
-              <span class="eyebrow">THE FOREST REMEMBERS</span>
-              <h2>Back to<br />Uruk.</h2>
+              <span class="eyebrow">Tablet complete</span>
+              <h2 id="ending-title"></h2>
               <p id="ending-text"></p>
-              <button id="continue-episode" class="primary">NEXT EPISODE &gt;</button>
-              <button id="reflect" class="primary">
-                Sources →</button
-              ><button id="restart">REPLAY EPISODE</button>
+              <button id="continue-episode" class="primary">Next tablet</button>
+              <button id="reflect">Sources</button><button id="restart">Play again</button>
             </div>
           </div>
         </section>
-        <footer>
-          <span
-            ><kbd>A</kbd><kbd>D</kbd> move <kbd>SPACE</kbd> jump
-            <kbd>E</kbd> interact <kbd>X</kbd> strike</span
-          ><span>PHASER / INK / KENNEY CC0</span>
-        </footer>
         <div class="touch">
-          <button data-key="left">←</button><button data-key="right">→</button
-          ><button data-key="jump">Jump</button
-          ><button data-key="interact">Talk</button
-          ><button data-key="attack">Strike</button>
+          <button data-key="left" aria-label="Left">◀</button><button data-key="right" aria-label="Right">▶</button>
+          <button data-key="jump">Jump</button><button data-key="down">Dive</button>
+          <button data-key="interact">Speak</button><button data-key="attack">Strike</button>
         </div>
       </main>
-      <aside class="caption"><p>An adaptation of the epic. Quotations carry references; other dialogue and challenges are original interpretations.</p></aside>
+      <footer>
+        <span><kbd>A</kbd><kbd>D</kbd> walk <kbd>Space</kbd> jump <kbd>E</kbd> speak <kbd>X</kbd> strength <kbd>J</kbd> sources</span>
+        <span>An interactive close reading of the Epic of Gilgamesh</span>
+      </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
