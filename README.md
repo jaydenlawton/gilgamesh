@@ -75,7 +75,7 @@ scripts/check-story.mjs   compiles the Ink file and lists every quote
 All the text is in `src/story/gilgamesh.ink`. Each `=== knot ===` is one conversation. Lines look like `Speaker: text`. A quote is tagged like this:
 
 ```
-Enkidu: I would do the same to you... #quote #ref:p. 59 · Tablet VI, ll. 156–157
+Enkidu: I would do the same to you... #quote #ref:Page 59 - Tablet VI, lines 156-157
 ```
 
 ` / ` inside a quote starts a new verse line. Run `npm run check-story` after editing to make sure it still compiles. You can also open the file in [Inky](https://github.com/inkle/inky) to test the conversations on their own.

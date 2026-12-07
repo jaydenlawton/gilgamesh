@@ -2,7 +2,7 @@
 // All dialogue for the game lives here. Each knot is one conversation the game triggers.
 // Line format:  Speaker: text
 // Choices use + (sticky) so a conversation can be repeated, e.g. on replay.
-// Quotes from the epic are tagged #quote and #ref:<page / tablet / lines>.
+// Quotes from the epic are tagged #quote and #ref:<page - tablet - lines>, written like our reading notes.
 // " / " inside a quote marks a line break in the verse.
 
 VAR youths_sent_home = 0
@@ -53,7 +53,7 @@ Gilgamesh: Not enough hands. I need three young men to raise the wall.
 
 === ep1_wall ===
 Narrator: The young men haul mud-brick until their hands bleed. The wall climbs higher.
-The Epic: He darkened the youth of Uruk with despair, / Gilgamesh let no son go home to his father. / Day and night, he stormed around in fury, / King Gilgamesh, leader of the many. #quote #ref:p. 5 · Tablet I, ll. 67–70
+The Epic: He darkened the youth of Uruk with despair, / Gilgamesh let no son go home to his father. / Day and night, he stormed around in fury, / King Gilgamesh, leader of the many. #quote #ref:Page 5 - Tablet I, lines 67-70
 {youths_sent_home > 0:
     Narrator: You let a son go home. But the work didn't stop, so another son took his place. One kind act doesn't change how a king rules.
 }
@@ -63,9 +63,9 @@ The Epic: He darkened the youth of Uruk with despair, / Gilgamesh let no son go 
 Narrator: That night, the people of Uruk climb onto their roofs and cry out to the gods.
 Mother: Great gods, hear us! He takes our sons. He takes our daughters. Nobody can stand against him!
 Narrator: In heaven, the god Anu listens.
-The gods: King Gilgamesh, leader of many, / Meant to be their shepherd and protector. #quote #ref:p. 6 · Tablet I, ll. 88–89
+The gods: King Gilgamesh, leader of many, / Meant to be their shepherd and protector. #quote #ref:Page 6 - Tablet I, lines 88-89
 Anu: Aruru, you shaped this man. Shape another, someone as strong as he is.
-Anu: Let him be a match for the storm of his heart, / Let them rival each other and leave Uruk at peace. #quote #ref:p. 6 · Tablet I, ll. 97–98
+Anu: Let him be a match for the storm of his heart, / Let them rival each other and leave Uruk at peace. #quote #ref:Page 6 - Tablet I, lines 97-98
 Narrator: Aruru washes her hands, pinches off a piece of clay, and throws it into the wild.
 -> END
 
@@ -90,7 +90,7 @@ Narrator: Gilgamesh doesn't want to own it any more. He wants to hold it.
 Narrator: Gilgamesh wakes up and goes to his mother, the wise goddess Ninsun.
 Gilgamesh: Mother, I had a dream. A rock fell from the sky. I tried to lift it, but it was too heavy for me.
 Gilgamesh: All of Uruk crowded around it. I held it the way you hold someone you love. I carried it to you...
-Gilgamesh: And you declared it my equal! #quote #ref:p. 12 · Tablet I, first dream (c. ll. 255–260)
+Gilgamesh: And you declared it my equal! #quote #ref:Page 12 - Tablet I, Gilgamesh's first dream, between lines 255-260
 Ninsun: The rock is a person, my son. A strong companion is coming, someone who will save his friend.
 Ninsun: You will love him, and he will never leave you.
 -> END
@@ -135,20 +135,20 @@ Narrator: Enkidu has heard about it. He's waiting at the door.
 -> END
 
 === ep2_block ===
-The Epic: Enkidu blocked the door with his foot / And would not let Gilgamesh into the wedding house. #quote #ref:p. 19 · Tablet II, ll. 215–216
+The Epic: Enkidu blocked the door with his foot / And would not let Gilgamesh into the wedding house. #quote #ref:Page 19 - Tablet II, lines 215-216
 Gilgamesh: Who are you? Get out of my way.
 Enkidu: No.
 -> END
 
 === ep2_wrestle ===
-The Epic: They took hold of each other, butting like bulls: / the door broke, the walls shook. #quote #ref:p. 19 · Tablet II, ll. 219–220
+The Epic: They took hold of each other, butting like bulls: / the door broke, the walls shook. #quote #ref:Page 19 - Tablet II, lines 219-220
 -> END
 
 === ep2_friends ===
 Narrator: Neither of them can win. Finally Gilgamesh stops and lets go.
 Enkidu: Your mother made you strong. There's nobody else like you.
 Gilgamesh: There is now. You're the rock from my dream.
-Gilgamesh: I have a friend and advisor, / Just as I saw in my dreams! #quote #ref:p. 19 · Schøyen manuscript, l. 1 ff.
+Gilgamesh: I have a friend and advisor, / Just as I saw in my dreams! #quote #ref:Page 19 - Schoyen manuscript passage, beginning at line 1
 Narrator: They hug each other, and they become friends.
 -> END
 
@@ -170,7 +170,7 @@ Enkidu: My arms are shaking. Gilgamesh, let's go back. We don't have to do this.
 + [Are you afraid?]
     Enkidu: Yes.
 - Gilgamesh: Only the gods live forever. The rest of us get a few years.
-Gilgamesh: But the days of men are numbered, / All that we do is nothing but wind. / And there you are – afraid of death! #quote #ref:p. 23 · Tablet II, Old Babylonian version, Y 142–144
+Gilgamesh: But the days of men are numbered, / All that we do is nothing but wind. / And there you are – afraid of death! #quote #ref:Page 23 - Tablet II, Old Babylonian version, Y 142-144
 Enkidu: ...All right. We go on together.
 -> END
 
@@ -188,7 +188,7 @@ Narrator: Thirteen winds rise up and pin Humbaba where he stands.
 === ep3_plea ===
 Humbaba: Stop! Gilgamesh, let me live.
 Humbaba: I'll be your servant. I'll cut down as many cedars as you want and guard the rest for you.
-Humbaba: Gilgamesh, the dead man serves no lord, / But the living slave works for his master. #quote #ref:p. 49 · Tablet V, ll. 172–173
+Humbaba: Gilgamesh, the dead man serves no lord, / But the living slave works for his master. #quote #ref:Page 49 - Tablet V, lines 172-173
 + [Spare him.]
     ~ spared_humbaba = true
     Gilgamesh: Maybe he's right, Enkidu. Maybe we should let him go.
@@ -228,13 +228,13 @@ Enkidu: I'll grab its tail. You strike!
 === ep4_after ===
 Narrator: Ishtar climbs onto the wall of Uruk and screams a curse at Gilgamesh.
 Narrator: Enkidu tears a leg off the Bull and throws it at her.
-Enkidu: I would do the same to you, if only I could catch you, / and drape your arms in its guts! #quote #ref:p. 59 · Tablet VI, ll. 156–157
+Enkidu: I would do the same to you, if only I could catch you, / and drape your arms in its guts! #quote #ref:Page 59 - Tablet VI, lines 156-157
 Narrator: The city celebrates. Gilgamesh and Enkidu ride through the streets and everyone cheers.
 -> END
 
 === ep4_council ===
 Narrator: That night, the gods meet. Humbaba is dead, and now the Bull of Heaven too. Somebody has to pay.
-The gods: Enkidu will die, but Gilgamesh will not die. #quote #ref:p. 61 · Tablet VII, opening Hittite prose version
+The gods: Enkidu will die, but Gilgamesh will not die. #quote #ref:Page 61 - Tablet VII, opening Hittite prose version
 -> END
 
 === ep4_dream ===
@@ -274,12 +274,12 @@ Enkidu: I dreamed I was in the house of dust. The people there eat clay. They're
 Enkidu: Don't forget me, my friend.
 Narrator: On the twelfth day, Enkidu dies.
 Narrator: Gilgamesh covers his friend's face like a bride's.
-Gilgamesh: Ax at my side, strength of my arm, / Sword in my belt, shield in my hand! / My festival dress, my belt of joy! / An evil wind rose and robbed me of you. #quote #ref:p. 72 · Tablet VIII, ll. 46–49
+Gilgamesh: Ax at my side, strength of my arm, / Sword in my belt, shield in my hand! / My festival dress, my belt of joy! / An evil wind rose and robbed me of you. #quote #ref:Page 72 - Tablet VIII, lines 46-49
 -> END
 
 === ep5_wild ===
 Narrator: Gilgamesh lets his hair grow and puts on a lion skin. He leaves the city.
-Gilgamesh: I too will die, Am I not like Enkidu? / Grief has stepped into my heart. / Afraid of death, I wander through the wild #quote #ref:p. 80 · Tablet IX, ll. 3–5
+Gilgamesh: I too will die, Am I not like Enkidu? / Grief has stepped into my heart. / Afraid of death, I wander through the wild #quote #ref:Page 80 - Tablet IX, lines 3-5
 Gilgamesh: There's one man the gods let live forever. Utnapishtim. I'll find him and ask how he did it.
 -> END
 
@@ -306,7 +306,7 @@ Ur-shanabi: These are the Waters of Death. Don't let them touch you. Push us acr
 === ep5_utnapishtim ===
 Utnapishtim: Who are you? Why do you look like that, dressed in a lion skin?
 Gilgamesh: My friend Enkidu died. I walked across the world to ask you how not to die.
-Utnapishtim: You never rest, and what do you get for it? / You have exhausted yourself with ceaseless toil, / You have filled your sinews with pain / And hastened the day of your death. #quote #ref:p. 98 · Tablet X, ll. 297–300
+Utnapishtim: You never rest, and what do you get for it? / You have exhausted yourself with ceaseless toil, / You have filled your sinews with pain / And hastened the day of your death. #quote #ref:Page 98 - Tablet X, lines 297-300
 -> END
 
 // ---------------------------------------------------------------
@@ -316,7 +316,7 @@ Utnapishtim: You never rest, and what do you get for it? / You have exhausted yo
 === ep6_flood_start ===
 Gilgamesh: You look just like me. How did you become a god?
 Utnapishtim: I'll tell you a secret. Long ago, the gods decided to drown everyone in a flood.
-Utnapishtim: The god Ea warned me. "Tear down your house and build a boat. Leave your wealth behind and save life."
+Utnapishtim: The god Ea warned me. He told me to tear down my house and build a boat, to leave my riches behind and save living things.
 Narrator: Play as Utnapishtim. The water is rising. Get to the top of the boat.
 -> END
 
@@ -344,7 +344,7 @@ Gilgamesh: That's easy.
 -> END
 
 === ep6_squat ===
-The Epic: But as soon as Gilgamesh squatted down, / Sleep blew over him like a fog. #quote #ref:p. 107 · Tablet XI, ll. 210–211
+The Epic: But as soon as Gilgamesh squatted down, / Sleep blew over him like a fog. #quote #ref:Page 107 - Tablet XI, lines 210-211
 Utnapishtim: Look at the man who wants to live forever. Wife, bake him a loaf of bread every day he sleeps and put it by his head.
 -> END
 
@@ -365,7 +365,7 @@ Narrator: Gilgamesh ties heavy stones to his feet.
 -> END
 
 === ep7_got_plant ===
-Gilgamesh: I've got it! Its name will be "the old man becomes young."
+Gilgamesh: I've got it! I'll call it the Old Man Becomes Young.
 Gilgamesh: I'll take it to Uruk and try it on an old man first. Then I'll eat some myself.
 -> END
 
@@ -380,13 +380,13 @@ Narrator: As it leaves, it sheds its skin.
 
 === ep7_weep ===
 Narrator: Gilgamesh sits down and cries.
-Gilgamesh: Ur-shanabi, I have worn out my arms – and for whom? / For whom did I spill the blood of my heart? / I got my reward, but not for myself #quote #ref:p. 111 · Tablet XI, ll. 311–313
+Gilgamesh: Ur-shanabi, I have worn out my arms – and for whom? / For whom did I spill the blood of my heart? / I got my reward, but not for myself #quote #ref:Page 111 - Tablet XI, lines 311-313
 Gilgamesh: The snake got it. Let's go home.
 -> END
 
 === ep7_walls ===
 Narrator: They arrive at Uruk.
-Gilgamesh: Climb the wall of Uruk, Ur-shanabi! Walk its length / Survey the foundation, study the brickwork. / There– is it not made of oven-baked bricks? / Did the Seven Sages not lay its cornerstone? #quote #ref:p. 112 · Tablet XI, ll. 323–326
+Gilgamesh: Climb the wall of Uruk, Ur-shanabi! Walk its length / Survey the foundation, study the brickwork. / There– is it not made of oven-baked bricks? / Did the Seven Sages not lay its cornerstone? #quote #ref:Page 112 - Tablet XI, lines 323-326
 -> END
 
 === ep7_brick_youths ===
