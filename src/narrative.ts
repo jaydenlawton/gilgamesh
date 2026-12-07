@@ -1,13 +1,29 @@
 import { Story } from "inkjs";
-import { allCast, badgeUrl } from "./characters";
-const badges = Object.fromEntries(Object.entries(allCast).map(([name, art]) => [name, badgeUrl(art)]));
+import { portraitUrl } from "./art/stage";
+import { soundscape } from "./audio";
+
+/** Which painted bust speaks for each name. Gilgamesh's changes with his mourning dress. */
+let heroSpec = "gilgamesh";
+export function setHeroPortrait(spec: string) { heroSpec = spec; }
+const SPEAKERS: Record<string, string> = {
+  ENKIDU: "enkidu", SHAMHAT: "shamhat", CITIZEN: "citizen", TRAVELLER: "traveller", SIDURI: "siduri",
+  "UR-SHANABI": "urshanabi", UTNAPISHTIM: "utnapishtim", "UTNAPISHTIM’S WIFE": "wife", HUMBABA: "humbaba",
+  "SCORPION GUARDIAN": "scorpion", ISHTAR: "ishtar", NARRATOR: "narrator", SHEPHERD: "shepherd",
+};
+const title = (s: string) => s.toLowerCase().replace(/(^|[\s’'\-])(\p{L})/gu, (_m, a, b) => a + b.toUpperCase());
+/** Supplied citation tags are long; show the reference, keep the caveats in the sources page. */
+export function citation(source: string) {
+  return source
+    .replace(/^Supplied quotation( excerpt)?\s*·\s*/i, "")
+    .replace(/;?\s*(transcription|exact line)[^.;]*[.;]?/gi, "")
+    .replace(/\s*Transcription unverified\.?/i, "")
+    .replace(/[;.\s]+$/, "");
+}
+
 export class Narrative {
   story: Story;
   active = false;
-  constructor(
-    data: object,
-    private finish: () => void,
-  ) {
+  constructor(data: object, private finish: () => void) {
     this.story = new Story(data);
   }
   start(knot: string) {
@@ -21,14 +37,13 @@ export class Narrative {
     const choices = document.querySelector("#choices")!;
     choices.replaceChildren();
     if (this.story.canContinue) {
-      const line = this.story.Continue() || "";
-      document.querySelector("#line")!.textContent = line;
-      document.querySelector("#speaker")!.textContent =
-        this.story.currentTags
-          ?.find((t) => t.startsWith("speaker:"))
-          ?.slice(8)
-          .trim() || "THE CEDAR FOREST";
-      const speaker = document.querySelector("#speaker")!.textContent || "";
+      const text = (this.story.Continue() || "").trim();
+      const tags = this.story.currentTags ?? [];
+      const speaker = tags.find(t => t.startsWith("speaker:"))?.slice(8).trim() || "NARRATOR";
+      const source = tags.find(t => t.startsWith("source:"))?.slice(7).trim();
+      const cinematic = tags.find(t => t.startsWith("cinematic:"))?.slice(10).trim();
+      window.dispatchEvent(new CustomEvent("gilgamesh-speaker", { detail: speaker }));
+      document.querySelector("#speaker")!.textContent = speaker === "NARRATOR" ? "" : title(speaker);
       const dialogue = document.querySelector<HTMLElement>("#dialogue")!;
       let portrait = document.querySelector<HTMLElement>("#portrait");
       if (!portrait) {
@@ -37,10 +52,10 @@ export class Narrative {
         portrait.setAttribute("aria-hidden", "true");
         dialogue.prepend(portrait);
       }
-      portrait.hidden = !badges[speaker];
-      portrait.style.backgroundImage = badges[speaker] ? `url("${badges[speaker]}")` : "none";
-      dialogue.classList.toggle("has-portrait", !portrait.hidden);
-      const cinematic = this.story.currentTags?.find(t => t.startsWith("cinematic:"))?.slice(10).trim();
+      const spec = speaker === "GILGAMESH" ? heroSpec : SPEAKERS[speaker];
+      portrait.hidden = !spec;
+      portrait.style.backgroundImage = spec ? `url("${portraitUrl(spec)}")` : "none";
+      dialogue.classList.toggle("narrator", speaker === "NARRATOR");
       dialogue.classList.toggle("cinematic", !!cinematic);
       document.querySelector("#stage")?.classList.toggle("cinematic", !!cinematic);
       let attribution = document.querySelector<HTMLElement>("#attribution");
@@ -49,15 +64,16 @@ export class Narrative {
         attribution.id = "attribution";
         document.querySelector("#line")!.after(attribution);
       }
-      const source = this.story.currentTags
-        ?.find((t) => t.startsWith("source:"))
-        ?.slice(7)
-        .trim();
-      attribution.textContent =
-        source || "Original adaptation · not a quotation";
-      document.querySelector("#dialogue")!.classList.toggle("quoted", !!source);
+      attribution.textContent = source ? citation(source) : "";
+      attribution.hidden = !source;
+      dialogue.classList.toggle("quoted", !!source);
+      if (source) soundscape.quote();
+      const line = document.querySelector<HTMLElement>("#line")!;
+      line.textContent = text;
+      line.classList.remove("reveal"); void line.offsetWidth; line.classList.add("reveal");
+      soundscape.blip();
       if (this.story.currentChoices.length) this.renderChoices();
-      else this.button("Continue →", () => this.next());
+      else this.button("Continue", () => this.next(), true);
     } else if (this.story.currentChoices.length) this.renderChoices();
     else {
       document.querySelector("#stage")?.classList.remove("cinematic");
@@ -68,17 +84,22 @@ export class Narrative {
     }
   }
   renderChoices() {
+    document.querySelector("#choices")!.replaceChildren();
     this.story.currentChoices.forEach((c) =>
       this.button(c.text, () => {
+        soundscape.ui("click");
         this.story.ChooseChoiceIndex(c.index);
         this.next();
       }),
     );
   }
-  button(text: string, fn: () => void) {
+  button(text: string, fn: () => void, primary = false) {
+    const choices = document.querySelector("#choices")!;
+    if (primary) choices.replaceChildren();
     const b = document.createElement("button");
     b.textContent = text;
-    b.onclick = fn;
-    document.querySelector("#choices")!.append(b);
+    if (primary) b.className = "continue";
+    b.onclick = () => { if (primary) soundscape.ui("page"); fn(); };
+    choices.append(b);
   }
 }

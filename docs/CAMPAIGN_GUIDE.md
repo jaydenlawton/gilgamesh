@@ -1,5 +1,7 @@
 # Full campaign / retro revision
 
+For the current painted art, serif interface, recorded audio, source ownership and presentation checks, see [VISUAL_AUDIO_OVERHAUL.md](VISUAL_AUDIO_OVERHAUL.md). That document supersedes the art, font and sound implementation details below.
+
 This revision implements the ten planned episodes as a compact browser game. All ten chapters now use shorter routes and plain explanatory dialogue. See [the compact-story revision](SHORT_STORY_REVISION.md) for plot corrections and measured cuts. The design favors simple side-view movement, a small color palette, readable pixel characters, plain monospace text, square buttons, and open-source engine components.
 
 The dialogue panel sits **above** the canvas, in normal document flow. A fixed-height dock prevents the playfield from jumping when a conversation opens. Long dialogue/choice groups scroll inside that dock. Neither quotations nor portraits cover the world. The former realistic portrait atlas is removed from the current build.

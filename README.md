@@ -1,6 +1,6 @@
 # Gilgamesh / ten episodes
 
-A small retro browser platformer adapting the epic from the king's rule in Uruk to his return to its walls. Built with Phaser, TypeScript, Vite and Ink. Kenney CC0 environment tiles, original small-grid characters, synthesized sound, and plain monospace UI. Dialogue occupies a separate panel above the playfield.
+A small retro browser platformer adapting the epic from the king's rule in Uruk to his return to its walls. Built with Phaser, TypeScript, Vite and Ink. Painted Mesopotamian scenery and animated characters, pixelfx effects, recorded music and ambience, and a clay-tablet interface with bundled serif fonts. Dialogue occupies a separate panel above the playfield.
 
 ## Run
 
@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (normally http://localhost:5173). Select an episode and press START EPISODE. All ten are available immediately. Sound is optional.
+Open the URL Vite prints (normally http://localhost:5173). Select an episode and press Begin. All ten are available immediately. Sound is optional.
 
 Arrows/A-D move; Up/Space jumps; E speaks/interacts; X uses strength; Down/S descends during the dive; Escape pauses. Touch controls are provided.
 
@@ -20,6 +20,7 @@ Start with the **[full campaign and retro design guide](docs/CAMPAIGN_GUIDE.md)*
 
 - [Compact story revision](docs/SHORT_STORY_REVISION.md): shorter routes, plain dialogue, plot corrections and teammate editing rules.
 - [Quotation catalogue](docs/QUOTE_CATALOGUE.md): supplied passages, references, excerpts and transcription flags.
+- [Visual and audio overhaul](docs/VISUAL_AUDIO_OVERHAUL.md): current art architecture, audio mixer, asset credits and verification.
 - [Asset provenance](docs/ART_AND_QUOTES.md): used Kenney files/licenses and current character workflow.
 - [Third-party notices](THIRD_PARTY_NOTICES.md).
 - [Original Cedar architecture](docs/IMPLEMENTATION_REPORT.md) and [design guide](docs/DESIGN_GUIDE.md): historical details, superseded where the campaign guide says otherwise.
@@ -47,6 +48,7 @@ npm test
 npm run build
 npm run test:browser
 npm run test:campaign
+npm run test:presentation
 ```
 
 `npm run story` compiles both Ink sources. `dist/` contains the static build. Browser tests use bundled Chromium on Linux; on macOS/Windows, run `npx playwright install chromium` first.
@@ -55,6 +57,6 @@ Completion and last episode persist locally. New chapters restart from their ope
 
 ## Current screenshots
 
-![Uruk and the dialogue dock](docs/screenshots/retro-uruk.webp)
+![Uruk](docs/screenshots/painted-uruk.png)
 
-![Retro Cedar Forest encounter](docs/screenshots/retro-cedar.webp)
+![Cedar Forest encounter](docs/screenshots/painted-cedar.png)

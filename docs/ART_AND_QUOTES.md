@@ -1,4 +1,6 @@
-# Art and quotation inventory / current retro build
+# Art and quotation inventory
+
+The current art and sound system is described in [VISUAL_AUDIO_OVERHAUL.md](VISUAL_AUDIO_OVERHAUL.md). The atlas and small-grid character sections below document the previous build; the Kenney files remain in the repository but are no longer loaded at runtime. Quotation provenance remains applicable.
 
 Read [CAMPAIGN_GUIDE.md](CAMPAIGN_GUIDE.md) for all ten episodes, source files, implementation patterns, tests and limitations. The game now uses coarse, original platformer characters throughout. The realistic pixelated portraits from revision 3 are superseded and removed from the active build.
 
