@@ -23,6 +23,7 @@ try {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://127.0.0.1:5174");
+  await page.selectOption("#episode-select", "3");
   await page.waitForFunction(() => window.cedar?.()?.player);
   await page.click("#start");
   await page.locator("#attribution").waitFor();
@@ -35,8 +36,17 @@ try {
     throw Error("Quotation attribution missing");
   if (!(await page.evaluate(() => window.cedar().textures.exists("kenney-world"))))
     throw Error("Environment atlas missing");
-  const portraitResponse = await page.request.get(new URL("art/portraits.webp", page.url()).href);
-  if (!portraitResponse.ok()) throw Error("Portrait atlas missing");
+  if (!(await page.locator("#portrait").getAttribute("style")).includes("svg"))
+    throw Error("Shared pixel badge missing");
+  async function checkDialogueAbove() {
+    const boxes = await page.evaluate(() => {
+      const dock = document.querySelector("#dialogue-dock").getBoundingClientRect();
+      const game = document.querySelector("#stage").getBoundingClientRect();
+      return { bottom: dock.bottom, top: game.top };
+    });
+    if (boxes.bottom > boxes.top) throw Error("Dialogue overlaps the playfield");
+  }
+  await checkDialogueAbove();
   if (!(await page.locator("#dialogue").getAttribute("class")).includes("cinematic"))
     throw Error("Cinematic quotation styling missing");
   await page.screenshot({ path: "test-results/cedar-dialogue.png" });
@@ -199,6 +209,7 @@ try {
   await page.evaluate(() => window.cedar().talk("plea", () => {}));
   if (!(await page.locator("#line").textContent()).includes("living slave"))
     throw Error("Supplied mercy quotation missing");
+  await checkDialogueAbove();
   await page.screenshot({ path: "test-results/mobile.png" });
   await page.locator("#choices button").click();
   if ((await page.locator("#stage").getAttribute("class") || "").includes("cinematic"))

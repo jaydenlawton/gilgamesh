@@ -1,5 +1,7 @@
 # Partner start here: reproduce this game's design
 
+> Historical Cedar-only guide. The current ten-episode implementation, retro character art and external dialogue dock are documented in [CAMPAIGN_GUIDE.md](CAMPAIGN_GUIDE.md). Its current-state instructions take precedence over the earlier design below.
+
 Use the Cedar Forest revision 2 as the reference implementation. The goal is a coherent series of playable episodes: shared visual language and controls, with each episode expressing a different question through action and conversation.
 
 Read alongside:

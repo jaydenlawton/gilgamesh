@@ -1,5 +1,7 @@
 # Cedar Forest: implementation and teammate handoff
 
+> Historical Cedar-only guide. The current ten-episode implementation, retro character art and external dialogue dock are documented in [CAMPAIGN_GUIDE.md](CAMPAIGN_GUIDE.md). Its current-state instructions take precedence over the earlier design below.
+
 Current build: revision 3. See [ART_AND_QUOTES.md](ART_AND_QUOTES.md) for current assets, character art and supplied quotations. See [REVISION_2.md](REVISION_2.md) for the animation, difficulty, interaction, quotation, and test changes.
 
 ## 1. What is delivered

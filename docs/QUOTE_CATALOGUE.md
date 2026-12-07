@@ -2,29 +2,29 @@
 
 All 17 passages below come from the user's supplied transcription (which labels two different passages “Quote 11”). Stable IDs replace that numbering. References are supplied references, not independent verification against a scanned edition. Preserve the book's spelling, punctuation and manuscript distinctions when checking. The supplied study packets discuss Helle, but this alone does not establish the edition of these quotations.
 
-Cedar Forest is the only implemented episode. `cedar-mortality` (last two lines only) and `cedar-mercy` are now in `story/cedar.ink`, with `source:` and `cinematic:` tags. Other placements below are designs for future episodes, not implemented scenes. Existing independently sourced fame/wasteland fragments retain their own attribution.
+All ten episodes are now playable. The table below records where each passage appears in the current campaign; excerpts omit suspect transcriptions without silently correcting them. References remain the supplied references, not independent verification against the edition. Existing independently sourced fame/wasteland fragments retain separate labels. Society entry and the search journey have original dialogue rather than fabricated quotations.
 
-Use quotes at a change in power or understanding, then let original dialogue respond. Do not put a full passage over a running hazard. `Narrative` already pauses gameplay through the scene's `talk()` API. All beats advance on player input; there is no forced reading timer. Avoid turning quotations into collectibles or answers to a quiz.
+Quotations pause action and appear in the dialogue dock above the canvas. They advance on player input, with no forced reading timer.
 
-| ID | Supplied reference | Proposed interaction / shot |
+| Stable ID | Supplied reference | Current use |
 |---|---|---|
-| uruk-abuse | p. 5, I 67–70 | A citizen steps back when the player approaches; hold on the empty street before he speaks. |
-| uruk-shepherd | p. 6, I 88–89 | A worker asks for help; use the same strength previously used to intimidate to lift a blocked gate. |
-| uruk-rival | p. 6, I 97–98 | Citizens' appeal over a quiet city; reveal Enkidu after the final line. |
-| friend-equal | p. 12, I, first dream, approximately 255–260 | Meteor cannot be lifted; the player's action changes from dragging to embracing. Exact line unknown. |
-| friend-door | p. 19, II 215–216 | Enkidu blocks the wedding doorway; stop forward progress before dialogue. |
-| friend-wrestling | p. 19, II 219–220 | Dust, shaking door, alternating equal forces; neither wins through a larger damage number. |
-| friend-advisor | p. 19, Schøyen passage, beginning at line 1 | The two characters stand on the same ground after the contest. |
-| cedar-mortality | p. 23, II, Old Babylonian Y 142–144 | **Implemented excerpt:** entrance conversation; Gilgamesh challenges Enkidu's fear, who answers that a song cannot replace a person. |
-| cedar-mercy | p. 49, V 172–173 | **Implemented:** defeated Humbaba speaks before the player decides how to answer him. The survival offer complicates victory. |
-| bull-defiance | p. 59, VI 156–157 | Triumph gives way to stillness after Enkidu's threat; no celebratory score reward. |
-| death-decree | p. 61, VII, opening Hittite prose | End the victory sound before the verdict. Keep the prose version identified. |
-| grief-companion | p. 72, VIII 46–49 | Previously shared interactions fail without Enkidu; each image of companionship accompanies an absent action. |
-| grief-fear | p. 80, IX 3–5 | Alone at a fork; the player continues walking after the question, without an easy answer. |
-| journey-toil | p. 98, X 297–300 | Arrival after difficult travel; the encounter questions what persistence has achieved. |
-| sleep-fog | p. 107, XI 210–211 | Sleep arrives despite the effort mechanic; fade controls without implying the player failed a winnable test. |
-| plant-loss | p. 111, XI 311–313 | Empty place where the plant lay; show the serpent's escape before restoring movement. |
-| return-wall | p. 112, XI 323–326 | Return to the opening wall, now shared with Ur-shanabi. Replace the victory tally with a walk along the brickwork. |
+| uruk-abuse | p. 5, I 67–70 | Episode 1 opening citizen encounter; first two lines. |
+| uruk-shepherd | p. 6, I 88–89 | Episode 1 citizen after the gate is lifted. |
+| uruk-rival | p. 6, I 97–98 | Episode 1 closing appeal for an equal. |
+| friend-equal | p. 12, I first dream, approx. 255–260 | Episode 3 Gilgamesh recalls the dream before meeting Enkidu. No exact line claimed. |
+| friend-door | p. 19, II 215–216 | Episode 3 narrator describes the blocked wedding doorway; second line only, omitting “Enkidy.” |
+| friend-wrestling | p. 19, II 219–220 | Episode 3 after three matched wrestling exchanges. |
+| friend-advisor | p. 19, Schøyen passage, beginning line 1 | Episode 3 closing friendship dialogue. |
+| cedar-mortality | p. 23, II, Old Babylonian Y 142–144 | Episode 4 entrance; last two lines, omitting questionable “numbers.” |
+| cedar-mercy | p. 49, V 172–173 | Episode 4 Humbaba's surrender. |
+| bull-defiance | p. 59, VI 156–157 | Episode 5 Enkidu threatens Ishtar after the victory. |
+| death-decree | p. 61, VII, opening Hittite prose | Episode 6 opening clause “Enkidu will die”; misspelled name in second clause omitted. |
+| grief-companion | p. 72, VIII 46–49 | Episode 7 opening lament at the empty campsite. |
+| grief-fear | p. 80, IX 3–5 | Episode 7 shelter; grief becomes fear of death. Supplied capitalization retained. |
+| journey-toil | p. 98, X 297–300 | Episode 9 Utnapishtim questions the pursuit before the sleep test; middle two lines. |
+| sleep-fog | p. 107, XI 210–211 | Episode 9 sleep overtakes Gilgamesh; second line only. |
+| plant-loss | p. 111, XI 311–313 | Episode 10 after the serpent; first and last lines joined with an explicit […] omission. |
+| return-wall | p. 112, XI 323–326 | Episode 10 on the walls; last three lines, supplied dash spacing retained. |
 
 ## Supplied wording, unchanged
 

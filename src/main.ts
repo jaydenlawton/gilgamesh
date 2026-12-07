@@ -1,10 +1,12 @@
 import Phaser from "phaser";
 import { Narrative } from "./narrative";
-import { Soundscape } from "./audio";
+import { soundscape } from "./audio";
 import "./style.css";
-import { HeroRig, Effects } from "./presentation";
+import { Chapter } from "./campaign";
+import { episodes } from "./episodes";
+import { HeroRig, Effects, guardianRig } from "./presentation";
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
-const sound = new Soundscape();
+const sound = soundscape;
 const SAVE = "gilgamesh.cedar.v2";
 type Progress = {
   checkpoint: "entry" | "bridge" | "arena" | "complete";
@@ -49,6 +51,7 @@ const touch = {
 };
 let world: Forest;
 class Forest extends Phaser.Scene {
+  constructor() { super("Cedar"); }
   player!: Phaser.Physics.Arcade.Sprite;
   companion!: Phaser.GameObjects.Container;
   boss!: Phaser.GameObjects.Container;
@@ -101,13 +104,19 @@ class Forest extends Phaser.Scene {
   callback = () => {};
   banner!: Phaser.GameObjects.Text;
   preload() {
-    this.load.spritesheet("cast", "art/portraits.webp", { frameWidth: 216, frameHeight: 216 });
     this.load.spritesheet("kenney-world", "art/kenney/pixel-platformer.png", { frameWidth: 18, frameHeight: 18 });
     this.load.json("map", "maps/cedar.json");
     this.load.json("story", "cedar.json");
   }
   create() {
     world = this;
+    bindCedarTouch();
+    $("#cover").hidden = false;
+    $("#cover h1").textContent = "THE CEDAR FOREST";
+    $("#cover p").textContent = episodes[3].intro;
+    $("#start").textContent = "START EPISODE";
+    $("#pause").textContent = "PAUSE";
+    $("#sound").textContent = sound.enabled ? "SOUND ON" : "SOUND OFF";
     this.fx = new Effects(this);
     this.drawWorld();
     this.createTextures();
@@ -150,7 +159,7 @@ class Forest extends Phaser.Scene {
       }
     }
     this.player = this.physics.add
-      .sprite(120, 400, "hero")
+      .sprite(120, 438, "hero")
       .setDepth(10)
       .setCollideWorldBounds(true);
     this.player.body!.setSize(22, 52);
@@ -159,7 +168,7 @@ class Forest extends Phaser.Scene {
     this.player.setAlpha(0);
     this.rig = new HeroRig(this, true);
     this.friendRig = new HeroRig(this, false);
-    this.rig.update(120, 435, 0, 0, true, 0);
+    this.rig.update(120, 465, 0, 0, true, 0);
     this.friendRig.update(70, 465, 0, 0, true, 0);
     this.physics.add.collider(this.player, this.terrain);
     this.companion = this.add.container(70, 465);
@@ -180,12 +189,12 @@ class Forest extends Phaser.Scene {
     ) as Record<string, Phaser.Input.Keyboard.Key>;
     this.input.keyboard!.addCapture(["SPACE", "UP", "LEFT", "RIGHT"]);
     this.narrative = new Narrative(this.cache.json.get("story"), () => {
-      this.physics.resume();
+      if (!this.paused && !this.modal) this.physics.resume();
       this.callback();
     });
     this.banner = this.add
       .text(480, 115, "", {
-        fontFamily: "Georgia",
+        fontFamily: "monospace",
         fontSize: "23px",
         color: "#ead8a1",
       })
@@ -203,9 +212,9 @@ class Forest extends Phaser.Scene {
       $("#sound").textContent = on ? "Sound on" : "Sound off";
       $("#sound").setAttribute("aria-pressed", String(on));
     };
-    $("#restart").onclick = () => location.reload();
+    $("#restart").onclick = () => launchEpisode(3);
     $("#reflect").hidden = true;
-    window.addEventListener("blur", () => {
+    const onBlur = () => {
       Object.keys(touch).forEach(
         (k) => (touch[k as keyof typeof touch] = false),
       );
@@ -217,7 +226,9 @@ class Forest extends Phaser.Scene {
         !this.paused
       )
         this.togglePause();
-    });
+    };
+    window.addEventListener("blur", onBlur);
+    this.events.once("shutdown", () => window.removeEventListener("blur", onBlur));
     this.bossBar = this.add
       .text(480, 78, "", {
         fontSize: "12px",
@@ -271,24 +282,7 @@ class Forest extends Phaser.Scene {
     return c;
   }
   guardian(x: number, y: number) {
-    const c = this.add.container(x, y),
-      g = this.add.graphics();
-    g.fillStyle(0x334b3d);
-    g.fillTriangle(-62, -15, 0, -210, 68, -15);
-    c.add(g);
-    // The guardian's bespoke cedar-mask portrait also supplies his battlefield silhouette.
-    c.add(this.add.image(0, -10, "cast", 2).setOrigin(0.5, 1).setDisplaySize(200, 200));
-    for (const side of [-1, 1]) {
-      const arm = this.add
-        .container(side * 48, -105)
-        .setName(side < 0 ? "leftArm" : "rightArm");
-      arm.add([
-        this.add.rectangle(0, 0, 22, 85, 0x655638).setOrigin(0.5, 0),
-        this.add.circle(0, 82, 22, 0x8b7548),
-      ]);
-      c.add(arm);
-    }
-    return c;
+    return guardianRig(this, x, y);
   }
   drawWorld() {
     this.add
@@ -350,7 +344,7 @@ class Forest extends Phaser.Scene {
     }
     this.add
       .text(180, 330, "THE CEDAR FOREST", {
-        fontFamily: "Georgia",
+        fontFamily: "monospace",
         fontSize: "15px",
         color: "#acb99b",
         letterSpacing: 4,
@@ -358,7 +352,7 @@ class Forest extends Phaser.Scene {
       .setAlpha(0.7);
     this.add
       .text(930, 518, "THE RAVINE", {
-        fontFamily: "Georgia",
+        fontFamily: "monospace",
         fontSize: "11px",
         color: "#6c8984",
         letterSpacing: 3,
@@ -468,7 +462,7 @@ class Forest extends Phaser.Scene {
     this.physics.pause();
     $("#modal").hidden = false;
     $("#modal-content").innerHTML =
-      `<span class="eyebrow">CONTROLS & SOURCES</span><h2>Walk. Listen. Answer.</h2><p>A/D or arrows: move. Space/↑: jump. Release early for a short jump. E: interact or call Shamash beside Enkidu's golden light. X: strike. Escape: pause.</p><p>The story's interpretation is carried by conversations and actions during play. No quiz or final essay is required.</p><h3>Quotation labels</h3><p>Quoted lines display their source beneath the dialogue. Other speech is original adaptation. The fame fragments use Sophus Helle's 2021 book translation, verified in his article “Repeating the Unrepeatable,” p. 139 (OB Yale 148–50). The wasteland line uses the modified George/al-Rawi rendering in Helle's “Chronotope of the Threshold,” p. 195 (V 303), not his book wording.</p><p>The entrance and surrender also use your supplied quotations (p. 23, OB Y 142–144, last two lines; p. 49, V 172–173). These carry supplied-reference labels because the edition has not been independently checked. Terrain and plants: Kenney Pixel Platformer 1.2 (CC0). Character portraits: original AI-assisted designs for this project; animated rigs: original code.</p><p>Your supplied study packets informed the dream exchange, forest ecology, divided divine authority, Enkidu's pressure, and the cedar door. Their page ranges are reading pointers, not quotations.</p>`;
+      `<span class="eyebrow">CONTROLS & SOURCES</span><h2>Walk. Listen. Answer.</h2><p>A/D or arrows: move. Space/↑: jump. Release early for a short jump. E: interact or call Shamash beside Enkidu's golden light. X: strike. Escape: pause.</p><p>The story's interpretation is carried by conversations and actions during play. No quiz or final essay is required.</p><h3>Quotation labels</h3><p>Quoted lines display their source beneath the dialogue. Other speech is original adaptation. The fame fragments use Sophus Helle's 2021 book translation, verified in his article “Repeating the Unrepeatable,” p. 139 (OB Yale 148–50). The wasteland line uses the modified George/al-Rawi rendering in Helle's “Chronotope of the Threshold,” p. 195 (V 303), not his book wording.</p><p>The entrance and surrender also use your supplied quotations (p. 23, OB Y 142–144, last two lines; p. 49, V 172–173). These carry supplied-reference labels because the edition has not been independently checked. Terrain and plants: Kenney Pixel Platformer 1.2 (CC0). Characters and dialogue badges: original small-grid platformer designs, shared between the animated rigs and interface.</p><p>Your supplied study packets informed the dream exchange, forest ecology, divided divine authority, Enkidu's pressure, and the cedar door. Their page ranges are reading pointers, not quotations.</p>`;
   }
 
   closeModal() {
@@ -596,6 +590,8 @@ class Forest extends Phaser.Scene {
     this.physics.pause();
     save({ checkpoint: "complete", response });
     $("#ending").hidden = false;
+    $("#ending h2").textContent = "THE FOREST REMEMBERS";
+    window.dispatchEvent(new CustomEvent("gilgamesh-complete", { detail: 3 }));
     $("#ending-text").textContent =
       "The cedar door will go to Enlil's sanctuary. The friends return with a victory—and a question neither can answer.";
     this.objective("Episode complete · the forest remembers");
@@ -939,32 +935,69 @@ class Forest extends Phaser.Scene {
     }
   }
 }
-document.querySelectorAll<HTMLButtonElement>("[data-key]").forEach((b) => {
-  const k = b.dataset.key as keyof typeof touch;
-  b.onpointerdown = (e) => {
-    e.preventDefault();
-    touch[k] = true;
-    b.setPointerCapture(e.pointerId);
-  };
-  b.onpointerup = () => (touch[k] = false);
-  b.onpointercancel = () => (touch[k] = false);
+function bindCedarTouch() {
+  document.querySelectorAll<HTMLButtonElement>("[data-key]").forEach((b) => {
+    const k = b.dataset.key as keyof typeof touch;
+    b.onpointerdown = (e) => { e.preventDefault(); touch[k] = true; b.setPointerCapture(e.pointerId); };
+    b.onpointerup = b.onpointercancel = () => (touch[k] = false);
+  });
+}
+const CAMPAIGN_SAVE = "gilgamesh.campaign.v1";
+let currentEpisode = 0;
+let completed: number[] = [];
+try {
+  const stored = JSON.parse(localStorage.getItem(CAMPAIGN_SAVE) || "null");
+  if (stored) {
+    currentEpisode = Number.isInteger(stored.last) && stored.last >= 0 && stored.last < episodes.length ? stored.last : 0;
+    completed = Array.isArray(stored.completed) ? stored.completed.filter((n: number) => Number.isInteger(n) && n >= 0 && n < episodes.length) : [];
+  }
+} catch { /* Playing does not require storage. */ }
+let game: Phaser.Game;
+const picker = document.querySelector<HTMLSelectElement>("#episode-select")!;
+function saveCampaign() {
+  try { localStorage.setItem(CAMPAIGN_SAVE, JSON.stringify({ last: currentEpisode, completed })); } catch { /* optional */ }
+}
+function refreshMenu() {
+  picker.replaceChildren(...episodes.map((episode, index) => {
+    const option = document.createElement("option"); option.value = String(index);
+    option.textContent = `${completed.includes(index) ? "* " : ""}${String(index + 1).padStart(2, "0")} / ${episode.title}`;
+    return option;
+  }));
+  picker.value = String(currentEpisode);
+  $("#progress").textContent = `${completed.length}/${episodes.length} COMPLETE`;
+}
+function launchEpisode(index: number) {
+  Object.keys(touch).forEach(key => touch[key as keyof typeof touch] = false);
+  currentEpisode = index; saveCampaign(); refreshMenu();
+  for (const key of ["Cedar", "Chapter"]) {
+    if (game.scene.getScene(key)) { game.scene.stop(key); game.scene.remove(key); }
+  }
+  $("#dialogue").hidden = true; $("#dialogue-dock").classList.remove("speaking");
+  $("#stage").classList.remove("cinematic");
+  $("#ending").hidden = true; $("#modal").hidden = true; $("#prompt").textContent = "";
+  $("#health").textContent = "♥ ♥ ♥";
+  $("#chapter-title").textContent = `${String(index + 1).padStart(2, "0")} / TABLET ${episodes[index].tablet}`;
+  $("#chapter-theme").textContent = episodes[index].theme;
+  $("#idle-title").textContent = episodes[index].title;
+  $("#idle-text").textContent = "ARROWS: MOVE / SPACE: JUMP / E: SPEAK / X: STRENGTH";
+  document.querySelector<HTMLButtonElement>("#next-episode")!.disabled = index === episodes.length - 1;
+  $("#continue-episode").hidden = index === episodes.length - 1;
+  if (index === 3) game.scene.add("Cedar", new Forest(), true);
+  else game.scene.add("Chapter", new Chapter(), true, { index });
+}
+picker.onchange = () => launchEpisode(Number(picker.value));
+$("#next-episode").onclick = $("#continue-episode").onclick = () => { if (currentEpisode < episodes.length - 1) launchEpisode(currentEpisode + 1); };
+window.addEventListener("gilgamesh-complete", (event) => {
+  const index = (event as CustomEvent<number>).detail;
+  if (!completed.includes(index)) completed.push(index);
+  saveCampaign(); refreshMenu();
 });
+refreshMenu();
 new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: "game",
-  width: 960,
-  height: 540,
-  backgroundColor: "#183135",
-  antialias: false,
-  pixelArt: true,
-  roundPixels: true,
-  physics: {
-    default: "arcade",
-    arcade: { gravity: { x: 0, y: 1400 }, debug: false },
-  },
-  scale: { mode: Phaser.Scale.NONE },
-  scene: Forest,
+  type: Phaser.AUTO, parent: "game", width: 960, height: 540,
+  backgroundColor: "#183135", antialias: false, pixelArt: true, roundPixels: true,
+  physics: { default: "arcade", arcade: { gravity: { x: 0, y: 1400 }, debug: false } },
+  scale: { mode: Phaser.Scale.NONE }, scene: [],
+  callbacks: { postBoot: (booted) => { game = booted; launchEpisode(currentEpisode); } },
 });
-// Development-only inspection hook, excluded from production builds.
-if (import.meta.env.DEV)
-  (window as unknown as { cedar: () => Forest }).cedar = () => world;
+if (import.meta.env.DEV) (window as unknown as { cedar: () => Forest }).cedar = () => world;

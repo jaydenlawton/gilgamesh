@@ -54,3 +54,5 @@ export class Soundscape {
     o.stop(this.context.currentTime + 0.3);
   }
 }
+
+export const soundscape = new Soundscape();

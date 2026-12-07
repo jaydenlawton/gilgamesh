@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#111f21" />
-    <title>Gilgamesh · The Cedar Forest</title>
+    <title>Gilgamesh / Ten Episodes</title>
   </head>
   <body>
     <div class="shell">
       <header>
         <a class="wordmark" href="./"
-          >GILGAMESH<span>AN INTERACTIVE EPIC</span></a
+          >GILGAMESH<span>A SMALL GAME IN TEN EPISODES</span></a
         >
         <nav>
           <button id="journal">Controls & sources <kbd>J</kbd></button
@@ -19,11 +19,23 @@
         </nav>
       </header>
       <main>
-        <div class="chapter">
-          <span>TABLET V / EPISODE 04</span
-          ><span>POWER · FRIENDSHIP · CONSEQUENCE</span>
+        <div class="episode-menu">
+          <label for="episode-select">EPISODE</label><select id="episode-select"></select>
+          <button id="next-episode">NEXT &gt;</button><span id="progress"></span>
         </div>
-        <section id="stage" aria-label="Cedar Forest game">
+        <div class="chapter">
+          <span id="chapter-title">TABLET I / EPISODE 01</span
+          ><span id="chapter-theme">POWER / RESPONSIBILITY</span>
+        </div>
+        <section id="dialogue-dock" aria-label="Conversation">
+          <div class="dialogue-idle"><span id="idle-title" class="eyebrow">THE KING OF URUK</span><p id="idle-text">ARROWS: MOVE / SPACE: JUMP / E: SPEAK / X: STRENGTH</p></div>
+          <div id="dialogue" class="dialogue" aria-live="polite" hidden>
+            <span id="speaker" class="eyebrow"></span>
+            <p id="line"></p>
+            <div id="choices"></div>
+          </div>
+        </section>
+        <section id="stage" aria-label="Gilgamesh game">
           <div id="game"></div>
           <div class="hud">
             <span id="objective">Enter the Cedar Forest</span
@@ -32,7 +44,7 @@
           <div id="prompt"></div>
           <div id="cover" class="overlay">
             <div class="intro">
-              <span class="eyebrow">BEYOND THE WALLS OF URUK</span>
+              <span class="eyebrow">GILGAMESH / AN INTERACTIVE EPIC</span>
               <h1>The Cedar<br /><em>Forest.</em></h1>
               <p>
                 Two friends. A name that might outlive them.<br />A forest that
@@ -41,13 +53,8 @@
               <button id="start" class="primary">
                 Enter the forest <span>→</span></button
               ><button id="resume" hidden>Continue your journey</button
-              ><small>5–8 MINUTES · HEADPHONES OPTIONAL</small>
+              ><small>KEYBOARD OR TOUCH / SOUND OPTIONAL</small>
             </div>
-          </div>
-          <div id="dialogue" class="dialogue" hidden>
-            <span id="speaker" class="eyebrow"></span>
-            <p id="line"></p>
-            <div id="choices"></div>
           </div>
           <div id="modal" class="overlay panel-overlay" hidden>
             <article>
@@ -60,9 +67,10 @@
               <span class="eyebrow">THE FOREST REMEMBERS</span>
               <h2>Back to<br />Uruk.</h2>
               <p id="ending-text"></p>
+              <button id="continue-episode" class="primary">NEXT EPISODE &gt;</button>
               <button id="reflect" class="primary">
                 Sources →</button
-              ><button id="restart">Walk the forest again</button>
+              ><button id="restart">REPLAY EPISODE</button>
             </div>
           </div>
         </section>
@@ -70,7 +78,7 @@
           <span
             ><kbd>A</kbd><kbd>D</kbd> move <kbd>SPACE</kbd> jump
             <kbd>E</kbd> interact <kbd>X</kbd> strike</span
-          ><span>GILGAMESH & ENKIDU <i>—</i> THE CEDAR FOREST</span>
+          ><span>PHASER / INK / KENNEY CC0</span>
         </footer>
         <div class="touch">
           <button data-key="left">←</button><button data-key="right">→</button
@@ -79,13 +87,7 @@
           ><button data-key="attack">Strike</button>
         </div>
       </main>
-      <aside class="caption">
-        <span>01 — THE PURSUIT OF A NAME</span>
-        <p>
-          Walk with Enkidu into the domain of Humbaba, guardian of the
-          cedars.<br />Explore what victory leaves behind.
-        </p>
-      </aside>
+      <aside class="caption"><p>An adaptation of the epic. Quotations carry references; other dialogue and challenges are original interpretations.</p></aside>
     </div>
     <script type="module" src="/src/main.ts"></script>
   </body>

@@ -1,45 +1,59 @@
-# Gilgamesh — The Cedar Forest
+# Gilgamesh / ten episodes
 
-A browser-playable, single-player narrative platformer adapting the Cedar Forest episode of *Gilgamesh*. Built with Phaser 3.90, TypeScript, Vite, and Ink/inkjs. Kenney CC0 pixel terrain, custom character portraits/animated rigs, and synthesized sound; no external runtime services or accounts.
+A small retro browser platformer adapting the epic from the king's rule in Uruk to his return to its walls. Built with Phaser, TypeScript, Vite and Ink. Kenney CC0 environment tiles, original small-grid characters, synthesized sound, and plain monospace UI. Dialogue occupies a separate panel above the playfield.
 
-## Partner handoff
+## Run
 
-**Latest: [pixel art and quotation guide](docs/ART_AND_QUOTES.md)** — asset sources/licenses, character designs, reusable integration steps, and the [complete supplied quote catalogue](docs/QUOTE_CATALOGUE.md).
-
-Start with the **[design replication guide](docs/DESIGN_GUIDE.md)** for the visual system, animation API, movement settings, dialogue approach, and step-by-step process for adding another episode. Then read the [implementation report](docs/IMPLEMENTATION_REPORT.md) and [revision 2 notes](docs/REVISION_2.md).
-
-## Play locally
-
-Requires Node.js 20.19+ or 22+.
-
-```sh
-npm ci
+```
+git pull origin main
+npm install
 npm run dev
 ```
 
-Open the localhost URL printed by Vite (normally http://localhost:5173). Click **Enter the forest**. Sound is optional and starts only after clicking Sound.
+Open the URL Vite prints (normally http://localhost:5173). Select an episode and press START EPISODE. All ten are available immediately. Sound is optional.
 
-A/D or arrows: move. Space/W/↑: jump (release early for a shorter jump). E: talk. X: strike. J: controls/sources. E beside Enkidu’s light: call Shamash. Escape: pause. Touch buttons appear on touch devices. Dialogue choices use buttons. Follow Enkidu's advice during the guardian encounter.
+Arrows/A-D move; Up/Space jumps; E speaks/interacts; X uses strength; Down/S descends during the dive; Escape pauses. Touch controls are provided.
 
-## Development
+## Partner handoff
 
-```sh
-npm run story    # compile .ink after narrative edits
-npm test         # narrative branch and map checks
-npm run build    # TypeScript check + production bundle
-npm run test:browser  # full browser smoke test
+Start with the **[full campaign and retro design guide](docs/CAMPAIGN_GUIDE.md)**: all ten episode mechanics, code ownership, dependencies, art conventions, quotation handling, persistence, test commands and limitations.
+
+- [Quotation catalogue](docs/QUOTE_CATALOGUE.md): supplied passages, references, excerpts and transcription flags.
+- [Asset provenance](docs/ART_AND_QUOTES.md): used Kenney files/licenses and current character workflow.
+- [Third-party notices](THIRD_PARTY_NOTICES.md).
+- [Original Cedar architecture](docs/IMPLEMENTATION_REPORT.md) and [design guide](docs/DESIGN_GUIDE.md): historical details, superseded where the campaign guide says otherwise.
+
+## Episodes
+
+1. The King of Uruk
+2. Out of the Wild
+3. An Equal at the Door
+4. The Cedar Forest
+5. The Bull of Heaven
+6. What Strength Cannot Do
+7. Alone in the Wild
+8. The Farther Shore
+9. The Flood / The Sleep
+10. The Plant / The Wall
+
+The nine new chapters are compact playable scenes alongside the longer Cedar episode. Conversations teach through actions and consequences; quotations show references. Illness, sleep and serpent loss preserve the epic's fixed outcomes.
+
+## Build and check
+
+```
+npm run story
+npm test
+npm run build
+npm run test:browser
+npm run test:campaign
 ```
 
-`public/maps/cedar.json` is an editable Tiled JSON object map. **Do not rerun the map bootstrap after editing it**: the bootstrap intentionally overwrites the initial map.
+`npm run story` compiles both Ink sources. `dist/` contains the static build. Browser tests use bundled Chromium on Linux; on macOS/Windows, run `npx playwright install chromium` first.
 
-See [the full implementation and handoff report](docs/IMPLEMENTATION_REPORT.md), [third-party notices](THIRD_PARTY_NOTICES.md), and [the episode authoring checklist](docs/EPISODE_CHECKLIST.md).
+Completion and last episode persist locally. New chapters restart from their opening after reload; Cedar retains its earlier checkpoint/Ink save. Browser tests accelerate some travel and encounters; human difficulty balancing still needs normal playtesting.
 
-## Publishing
+## Current screenshots
 
-`npm run build` creates `dist/`. Serve that directory on a static host. Vite uses relative asset paths so the build works under a repository subpath as well as at a domain root. For itch.io, zip the **contents** of `dist/` with index.html at the ZIP root and upload as HTML5.
+![Uruk and the dialogue dock](docs/screenshots/retro-uruk.webp)
 
-See [revision 2 changes and quotation sources](docs/REVISION_2.md).
-
-No multiplayer, backend, analytics, AI dialogue, Nintendo assets, or external fonts are included. Progress is stored locally on this browser/device. It is not a cloud save.
-
-![Cedar Forest title screen](docs/screenshots/title.png)
+![Retro Cedar Forest encounter](docs/screenshots/retro-cedar.webp)

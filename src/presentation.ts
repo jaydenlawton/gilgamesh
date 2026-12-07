@@ -1,93 +1,78 @@
 import Phaser from "phaser";
-/** Articulated original art. Render independently from the Arcade collision body. */
+import { cast, allCast, parts, paintPixels, pixelSize, type PixelArt } from "./characters";
+
+function sprite(scene: Phaser.Scene, key: string, art: PixelArt, x = 0, y = 0) {
+  if (!scene.textures.exists(key)) {
+    const { width, height } = pixelSize(art);
+    const texture = scene.textures.createCanvas(key, width, height)!;
+    paintPixels(texture.context, art);
+    texture.refresh();
+    texture.setFilter(Phaser.Textures.FilterMode.NEAREST);
+  }
+  return scene.add.image(x, y, key);
+}
+
+/** Short, large-headed, original platformer characters. Art never changes collision bounds. */
 export class HeroRig {
   root: Phaser.GameObjects.Container;
   torso: Phaser.GameObjects.Container;
-  leftLeg: Phaser.GameObjects.Rectangle;
-  rightLeg: Phaser.GameObjects.Rectangle;
+  leftLeg: Phaser.GameObjects.Image;
+  rightLeg: Phaser.GameObjects.Image;
   arm: Phaser.GameObjects.Container;
-  cape: Phaser.GameObjects.Triangle;
-  lastX = 0;
-  constructor(
-    private scene: Phaser.Scene,
-    royal = true,
-  ) {
+  cape: Phaser.GameObjects.Image;
+  constructor(scene: Phaser.Scene, royal = true, identity?: string) {
     this.root = scene.add.container(0, 0).setDepth(12);
-    this.torso = scene.add.container(0, -31);
-    this.leftLeg = scene.add
-      .rectangle(-7, -18, 8, 23, 0x26332d)
-      .setOrigin(0.5, 0);
-    this.rightLeg = scene.add
-      .rectangle(7, -18, 8, 23, 0x26332d)
-      .setOrigin(0.5, 0);
-    this.cape = scene.add
-      .triangle(-6, -25, 0, 0, 25, 0, 0, 37, royal ? 0x994f43 : 0x4f705d)
-      .setOrigin(0.5, 0);
-    const body = scene.add
-      .rectangle(0, 0, 28, 28, royal ? 0xb89350 : 0x6c7850)
-      .setOrigin(0.5, 0);
-    const head = scene.add.circle(0, -12, 10, 0xc4a476),
-      hair = scene.add.rectangle(-1, -19, 20, 8, 0x2c3028),
-      beard = scene.add.rectangle(2, -4, 14, 8, 0x303428),
-      eye = scene.add.rectangle(6, -12, 3, 2, 0xf5e4b5);
-    this.arm = scene.add.container(10, 3);
-    this.arm.add(scene.add.rectangle(0, 0, 7, 24, 0xc6a16d).setOrigin(0.5, 0));
-    const axe = scene.add.graphics();
-    axe.lineStyle(3, 0x857b5a);
-    axe.lineBetween(2, 17, 8, 42);
-    axe.fillStyle(0xd7d6ad);
-    axe.fillTriangle(7, 27, 24, 25, 11, 39);
-    this.arm.add(axe);
-    this.torso.add([body, head, hair, beard, eye, this.arm]);
-    // Stepped curls, banded beard and woven cloth: original small-scale designs.
-    const details = scene.add.graphics();
-    details.fillStyle(0x252a23);
-    for (let y = -22; y < (royal ? -14 : 9); y += 4)
-      details.fillRect(-13 - (y % 3), y, royal ? 7 : 9, 4);
-    for (let y = -6; y < (royal ? 6 : 2); y += 3)
-      details.fillRect(-5, y, 13 - Math.max(y, 0), 2);
-    details.fillStyle(royal ? 0xe5bf65 : 0xa79c70);
-    for (let x = -12; x < 13; x += 6) details.fillRect(x, 22, 3, 5);
-    details.fillRect(-14, 17, 28, 3);
-    this.torso.add(details);
-    if (royal) {
-      this.torso.add(scene.add.rectangle(0, -20, 24, 4, 0xe5bf65));
-      this.torso.add(scene.add.rectangle(4, -20, 4, 4, 0x437784));
-      this.torso.add(scene.add.rectangle(-7, 7, 5, 19, 0x994f43));
-    }
-    this.root.add([this.leftLeg, this.rightLeg, this.cape, this.torso]);
+    this.leftLeg = sprite(scene, "cast-boot", parts.boot, -6, -14).setOrigin(0.5, 0).setScale(2);
+    this.rightLeg = sprite(scene, "cast-boot", parts.boot, 6, -14).setOrigin(0.5, 0).setScale(2);
+    this.cape = sprite(scene, "cast-cape", parts.cape, -12, -36).setOrigin(0.5, 0).setScale(2).setVisible(royal);
+    this.torso = scene.add.container(0, -14);
+    const body = sprite(scene, royal ? "cast-royal-body" : "cast-wild-body", royal ? parts.royalBody : parts.wildBody)
+      .setOrigin(0.5, 1).setScale(2);
+    const head = sprite(scene, identity ? `cast-npc-${identity}` : royal ? "cast-gilgamesh" : "cast-enkidu", identity && allCast[identity] ? allCast[identity] : royal ? cast.GILGAMESH : cast.ENKIDU, 0, -17)
+      .setOrigin(0.5, 1).setScale(2.5);
+    this.arm = scene.add.container(12, -17);
+    this.arm.add([
+      sprite(scene, "cast-hand", parts.hand, 0, 4).setOrigin(0.5, 0).setScale(2),
+      sprite(scene, "cast-axe", parts.axe, 4, 7).setOrigin(0.5, 0.2).setScale(2),
+    ]);
+    this.torso.add([body, head, this.arm]);
+    this.root.add([this.cape, this.leftLeg, this.rightLeg, this.torso]);
   }
-  update(
-    x: number,
-    footY: number,
-    vx: number,
-    vy: number,
-    grounded: boolean,
-    t: number,
-    attackAge = 9999,
-    hurtAge = 9999,
-    facing = 1,
-  ) {
-    this.root.setPosition(x, footY).setScale(facing, this.root.scaleY);
-    const walking = grounded && Math.abs(vx) > 15,
-      cycle = Math.sin(t * 0.021),
-      stride = walking ? cycle * 0.7 : 0;
-    this.leftLeg.rotation = grounded ? stride : -0.45;
-    this.rightLeg.rotation = grounded ? -stride : 0.55;
-    this.torso.y =
-      -34 + (walking ? Math.abs(cycle) * 3 : Math.sin(t * 0.003) * 1.2);
-    this.torso.rotation = Phaser.Math.Clamp(vx / 1600, -0.12, 0.12) * facing;
-    this.arm.rotation =
-      attackAge < 300
-        ? -2.6 + (attackAge / 300) * 3.8
-        : walking
-          ? -stride * 0.6
-          : 0.08;
-    this.cape.rotation =
-      -0.18 - Math.abs(vx) / 1200 + Math.sin(t * 0.014) * 0.06;
+  update(x: number, footY: number, vx: number, vy: number, grounded: boolean,
+    t: number, attackAge = 9999, hurtAge = 9999, facing = 1) {
+    this.root.setPosition(Math.round(x), Math.round(footY)).setScale(facing, this.root.scaleY);
+    const walking = grounded && Math.abs(vx) > 15;
+    const cycle = Math.sin(t * 0.021);
+    const stride = walking ? cycle * 0.55 : 0;
+    this.leftLeg.rotation = grounded ? stride : -0.5;
+    this.rightLeg.rotation = grounded ? -stride : 0.5;
+    this.torso.y = -14 + (walking ? Math.round(Math.abs(cycle) * 2) : Math.round(Math.sin(t * 0.003)));
+    this.torso.rotation = Phaser.Math.Clamp(vx / 2400, -0.08, 0.08) * facing;
+    this.arm.rotation = attackAge < 300 ? -2.6 + (attackAge / 300) * 3.8 : walking ? -stride * 0.6 : 0.08;
+    this.cape.rotation = -0.1 - Math.abs(vx) / 1600;
     this.root.alpha = hurtAge < 1000 ? (Math.floor(t / 70) % 2 ? 0.35 : 1) : 1;
-    if (!grounded) this.torso.y -= 3;
+    if (!grounded) this.torso.y -= 2;
   }
+}
+
+/** Same small-grid design language as the heroes, enlarged for the guardian. */
+export function guardianRig(scene: Phaser.Scene, x: number, y: number) {
+  const root = scene.add.container(x, y);
+  root.add([
+    sprite(scene, "cast-boot", parts.boot, -28, 0).setOrigin(0.5, 1).setScale(5, 4),
+    sprite(scene, "cast-boot", parts.boot, 28, 0).setOrigin(0.5, 1).setScale(5, 4),
+    sprite(scene, "cast-guardian-body", parts.guardianBody, 0, -21).setOrigin(0.5, 1).setScale(6),
+    sprite(scene, "cast-humbaba", cast.HUMBABA, 0, -65).setOrigin(0.5, 1).setScale(6),
+  ]);
+  for (const side of [-1, 1]) {
+    const arm = scene.add.container(side * 48, -85).setName(side < 0 ? "leftArm" : "rightArm");
+    arm.add([
+      sprite(scene, "cast-branch", parts.branch).setOrigin(0.5, 0).setScale(3, 4),
+      sprite(scene, "cast-fist", parts.fist, 0, 38).setOrigin(0.5, 0.5).setScale(4),
+    ]);
+    root.add(arm);
+  }
+  return root;
 }
 export class Effects {
   constructor(private scene: Phaser.Scene) {}

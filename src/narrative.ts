@@ -1,4 +1,6 @@
 import { Story } from "inkjs";
+import { allCast, badgeUrl } from "./characters";
+const badges = Object.fromEntries(Object.entries(allCast).map(([name, art]) => [name, badgeUrl(art)]));
 export class Narrative {
   story: Story;
   active = false;
@@ -11,6 +13,7 @@ export class Narrative {
   start(knot: string) {
     this.story.ChoosePathString(knot);
     this.active = true;
+    document.querySelector("#dialogue-dock")!.classList.add("speaking");
     document.querySelector("#dialogue")!.removeAttribute("hidden");
     this.next();
   }
@@ -34,9 +37,8 @@ export class Narrative {
         portrait.setAttribute("aria-hidden", "true");
         dialogue.prepend(portrait);
       }
-      const characters: Record<string, string> = { GILGAMESH: "0%", ENKIDU: "50%", HUMBABA: "100%" };
-      portrait.hidden = !characters[speaker];
-      portrait.style.backgroundPosition = `${characters[speaker] || "0%"} bottom`;
+      portrait.hidden = !badges[speaker];
+      portrait.style.backgroundImage = badges[speaker] ? `url("${badges[speaker]}")` : "none";
       dialogue.classList.toggle("has-portrait", !portrait.hidden);
       const cinematic = this.story.currentTags?.find(t => t.startsWith("cinematic:"))?.slice(10).trim();
       dialogue.classList.toggle("cinematic", !!cinematic);
@@ -60,6 +62,7 @@ export class Narrative {
     else {
       document.querySelector("#stage")?.classList.remove("cinematic");
       this.active = false;
+      document.querySelector("#dialogue-dock")!.classList.remove("speaking");
       document.querySelector("#dialogue")!.setAttribute("hidden", "");
       this.finish();
     }
