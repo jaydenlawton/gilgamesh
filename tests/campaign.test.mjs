@@ -33,8 +33,14 @@ test('supplied quotations have source labels; suspect transcription words are no
   }
   assert.ok(quotes >= 12);
 });
-test('fixed outcomes are stated before effort, with different dialogue choices', () => {
-  for (const [knot, expected] of [['e8_mid',/cannot make this particular trial winnable/],['e9_mid',/not a hidden reaction test/],['e5_sit',/cannot change the epic/]]) {
+test('abridged story preserves the causes and fixed outcomes of the epic', () => {
+  for (const [knot, expected] of [['e8_mid', /asleep|sleep/], ['e9_loss', /snake|serpent/], ['e5_end', /twelve|12/], ['e7_mid', /Stone Ones/], ['e9_intro', /plant/]]) {
     const s = new Story(data); s.ChoosePathString(knot); assert.match(drain(s), expected);
+  }
+});
+test('adaptation stays within compact dialogue budgets', () => {
+  for (const [file, max] of [['story/campaign.ink', 1700], ['story/cedar.ink', 550]]) {
+    const lines = fs.readFileSync(file, 'utf8').split('\n').filter(l => !/^\s*(#|VAR|===|->|~)/.test(l));
+    assert.ok(lines.join(' ').split(/\s+/).length <= max, file);
   }
 });

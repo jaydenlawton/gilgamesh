@@ -14,8 +14,6 @@ function drain(s) {
 test("every conversation branch terminates", () => {
   for (const knot of [
     "arrival",
-    "bridge",
-    "forest",
     "dream",
     "warning",
     "winds",
@@ -44,25 +42,10 @@ test("three plea responses preserve fixed literary outcome", () => {
     s.ChoosePathString("plea");
     drain(s);
     s.ChooseChoiceIndex(i);
-    assert.match(drain(s), /not an alternate rescue/);
+    assert.match(drain(s), /Together they kill Humbaba/);
     values.push(s.variablesState.response);
   }
   assert.deepEqual(values, ["listened", "friend", "fame"]);
-});
-test("bridge choice changes later conversation and survives Ink serialization", () => {
-  for (let i = 0; i < 2; i++) {
-    const s = new Story(data);
-    s.ChoosePathString("bridge");
-    drain(s);
-    s.ChooseChoiceIndex(i);
-    drain(s);
-    assert.equal(s.variablesState.wounded_tree, i === 1);
-    const restored = new Story(data);
-    restored.state.LoadJson(s.state.ToJson());
-    restored.ChoosePathString("forest");
-    const line = drain(restored);
-    assert.match(line, i ? /branches shook/ : /tree is still there/);
-  }
 });
 test("verified quotation and source tag are present, brackets survive compilation", () => {
   const s = new Story(data);
@@ -81,7 +64,7 @@ test("verified quotation and source tag are present, brackets survive compilatio
 test("challenging map preserves safe checkpoint ground and has three hazards", () => {
   const m = JSON.parse(fs.readFileSync("public/maps/cedar.json", "utf8"));
   const o = m.layers[0].objects;
-  for (const x of [120, 1250, 3050])
+  for (const x of [2250, 3050])
     assert.ok(
       o.some((r) => r.type === "ground" && x >= r.x && x < r.x + r.width),
     );

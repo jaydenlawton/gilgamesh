@@ -18,6 +18,7 @@ Arrows/A-D move; Up/Space jumps; E speaks/interacts; X uses strength; Down/S des
 
 Start with the **[full campaign and retro design guide](docs/CAMPAIGN_GUIDE.md)**: all ten episode mechanics, code ownership, dependencies, art conventions, quotation handling, persistence, test commands and limitations.
 
+- [Compact story revision](docs/SHORT_STORY_REVISION.md): shorter routes, plain dialogue, plot corrections and teammate editing rules.
 - [Quotation catalogue](docs/QUOTE_CATALOGUE.md): supplied passages, references, excerpts and transcription flags.
 - [Asset provenance](docs/ART_AND_QUOTES.md): used Kenney files/licenses and current character workflow.
 - [Third-party notices](THIRD_PARTY_NOTICES.md).
@@ -36,7 +37,7 @@ Start with the **[full campaign and retro design guide](docs/CAMPAIGN_GUIDE.md)*
 9. The Flood / The Sleep
 10. The Plant / The Wall
 
-The nine new chapters are compact playable scenes alongside the longer Cedar episode. Conversations teach through actions and consequences; quotations show references. Illness, sleep and serpent loss preserve the epic's fixed outcomes.
+All ten episodes are compact scenes. Cedar has a short approach and a three-strike encounter. Conversations teach through actions and consequences; quotations show references. Illness, sleep and serpent loss preserve the epic's fixed outcomes.
 
 ## Build and check
 
@@ -50,7 +51,7 @@ npm run test:campaign
 
 `npm run story` compiles both Ink sources. `dist/` contains the static build. Browser tests use bundled Chromium on Linux; on macOS/Windows, run `npx playwright install chromium` first.
 
-Completion and last episode persist locally. New chapters restart from their opening after reload; Cedar retains its earlier checkpoint/Ink save. Browser tests accelerate some travel and encounters; human difficulty balancing still needs normal playtesting.
+Completion and last episode persist locally. New chapters restart from their opening after reload; Cedar uses a new checkpoint/Ink save key for the shortened story. Browser tests accelerate some travel and encounters; human difficulty balancing still needs normal playtesting.
 
 ## Current screenshots
 

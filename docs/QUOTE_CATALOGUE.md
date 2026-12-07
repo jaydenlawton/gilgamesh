@@ -9,19 +9,19 @@ Quotations pause action and appear in the dialogue dock above the canvas. They a
 | Stable ID | Supplied reference | Current use |
 |---|---|---|
 | uruk-abuse | p. 5, I 67–70 | Episode 1 opening citizen encounter; first two lines. |
-| uruk-shepherd | p. 6, I 88–89 | Episode 1 citizen after the gate is lifted. |
+| uruk-shepherd | p. 6, I 88–89 | Episode 1 second citizen encounter. |
 | uruk-rival | p. 6, I 97–98 | Episode 1 closing appeal for an equal. |
 | friend-equal | p. 12, I first dream, approx. 255–260 | Episode 3 Gilgamesh recalls the dream before meeting Enkidu. No exact line claimed. |
 | friend-door | p. 19, II 215–216 | Episode 3 narrator describes the blocked wedding doorway; second line only, omitting “Enkidy.” |
-| friend-wrestling | p. 19, II 219–220 | Episode 3 after three matched wrestling exchanges. |
+| friend-wrestling | p. 19, II 219–220 | Episode 3 after two matched wrestling exchanges. |
 | friend-advisor | p. 19, Schøyen passage, beginning line 1 | Episode 3 closing friendship dialogue. |
 | cedar-mortality | p. 23, II, Old Babylonian Y 142–144 | Episode 4 entrance; last two lines, omitting questionable “numbers.” |
 | cedar-mercy | p. 49, V 172–173 | Episode 4 Humbaba's surrender. |
 | bull-defiance | p. 59, VI 156–157 | Episode 5 Enkidu threatens Ishtar after the victory. |
 | death-decree | p. 61, VII, opening Hittite prose | Episode 6 opening clause “Enkidu will die”; misspelled name in second clause omitted. |
-| grief-companion | p. 72, VIII 46–49 | Episode 7 opening lament at the empty campsite. |
-| grief-fear | p. 80, IX 3–5 | Episode 7 shelter; grief becomes fear of death. Supplied capitalization retained. |
-| journey-toil | p. 98, X 297–300 | Episode 9 Utnapishtim questions the pursuit before the sleep test; middle two lines. |
+| grief-companion | p. 72, VIII 46–49 | Episode 7 opening lament after Enkidu’s death. |
+| grief-fear | p. 80, IX 3–5 | Episode 7 wilderness stop; grief becomes fear of death. Supplied capitalization retained. |
+| journey-toil | p. 98, X 297–300 | Episode 9 Utnapishtim questions the pursuit before the flood account and sleep test; middle two lines. |
 | sleep-fog | p. 107, XI 210–211 | Episode 9 sleep overtakes Gilgamesh; second line only. |
 | plant-loss | p. 111, XI 311–313 | Episode 10 after the serpent; first and last lines joined with an explicit […] omission. |
 | return-wall | p. 112, XI 323–326 | Episode 10 on the walls; last three lines, supplied dash spacing retained. |

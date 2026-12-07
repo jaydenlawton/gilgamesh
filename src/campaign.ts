@@ -52,7 +52,7 @@ export class Chapter extends Phaser.Scene {
   }
   create() {
     this.fx = new Effects(this);
-    this.physics.world.setBounds(0, 0, 2200, 650);
+    this.physics.world.setBounds(0, 0, 1280, 650);
     this.terrain = this.physics.add.staticGroup();
     if (!this.textures.exists('campaign-body')) {
       const g = this.make.graphics({ x: 0, y: 0 }); g.fillStyle(0xffffff); g.fillRect(0, 0, 24, 52);
@@ -65,7 +65,7 @@ export class Chapter extends Phaser.Scene {
     this.rig.update(120, 436, 0, 0, true, 0);
     this.keys = this.input.keyboard!.addKeys('A,D,W,S,SPACE,E,X,J,ESC,LEFT,RIGHT,UP,DOWN') as Record<string, Phaser.Input.Keyboard.Key>;
     this.input.keyboard!.addCapture(['SPACE', 'UP', 'DOWN', 'LEFT', 'RIGHT']);
-    this.cameras.main.setBounds(0, 0, 2200, 540).startFollow(this.player, true, 0.12, 0.12, -180, 0);
+    this.cameras.main.setBounds(0, 0, 1280, 540).startFollow(this.player, true, 0.12, 0.12, -180, 0);
     this.banner = this.add.text(480, 56, '', { fontFamily: 'monospace', fontSize: '16px', color: '#fff6cf', backgroundColor: '#252735', padding: { x: 8, y: 5 } }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(20);
     this.narrative = new Narrative(this.cache.json.get('campaign-story'), () => { if (!this.paused && !this.modal) this.physics.resume(); this.callback(); });
     $('#cover').hidden = false; $('#ending').hidden = true; $('#modal').hidden = true;
@@ -112,66 +112,42 @@ export class Chapter extends Phaser.Scene {
   drawLevel() {
     this.add.rectangle(0, 0, 960, 540, this.episode.sky).setOrigin(0).setScrollFactor(0).setDepth(-10);
     const city = [0, 2, 4, 5, 9].includes(this.index);
-    for (let x = 0; x < 2400; x += 160) {
-      if (city && (this.index !== 9 || x > 1450)) {
-        const h = 130 + (x % 3) * 30;
-        this.add.rectangle(x, 465 - h / 2, 130, h, 0x65594e).setDepth(-3);
-        for (let y = 465 - h; y < 460; y += 24)
-          for (let xx = x - 60; xx < x + 60; xx += 30)
-            this.add.rectangle(xx + (y % 2 ? 8 : 0), y, 25, 18, this.index === 9 ? 0xb78758 : 0x8b6b51).setDepth(-2);
+    for (let x = 0; x < 1440; x += 160) {
+      const g = this.add.graphics().setDepth(-3);
+      if (city && (this.index !== 9 || x > 900)) {
+        g.fillStyle(this.episode.earth); g.fillRect(x, 310, 120, 155);
+        g.lineStyle(3, 0x65594e);
+        for (let y = 310; y < 465; y += 25) g.lineBetween(x, y, x + 120, y);
+      } else if (this.index === 6 || this.index === 7) {
+        g.fillStyle(0x525a65); g.fillRect(x, 340, 140, 125); g.fillRect(x + 25, 285, 90, 55);
+      } else if (this.index === 8 || this.index === 9) {
+        g.fillStyle(0x365b83); g.fillRect(x, 330, 160, 135);
+        g.fillStyle(0x80b3bd); g.fillRect(x + 20, 360, 65, 4);
       } else {
-        const g = this.add.graphics().setDepth(-3);
-        if (this.index === 6 || this.index === 7) {
-          g.fillStyle(this.index === 7 ? 0x30384b : 0x777365);
-          g.fillRect(x - 35, 345, 150, 120); g.fillRect(x - 10, 280, 100, 65); g.fillRect(x + 15, 245, 50, 35);
-        } else if (this.index === 8 || this.index === 9) {
-          g.fillStyle(0x365b83); g.fillRect(x - 20, 330, 180, 135);
-          g.fillStyle(0x80b3bd); g.fillRect(x, 352, 60, 4); g.fillRect(x + 90, 390, 40, 4);
-        } else {
-          g.fillStyle(0x41665b); g.fillRect(x, 295, 24, 170); g.fillRect(x - 30, 260, 84, 52); g.fillRect(x - 14, 224, 52, 40);
-        }
+        g.fillStyle(0x41665b); g.fillRect(x + 30, 300, 20, 165); g.fillRect(x, 260, 80, 60);
       }
     }
-    if (this.index === 5) {
-      this.add.rectangle(1100, 225, 2200, 450, 0x695c55).setDepth(-1);
-      for (let x = 220; x < 2200; x += 500) {
-        this.add.rectangle(x, 220, 95, 100, 0x252735).setDepth(0);
-        this.add.rectangle(x, 220, 8, 100, 0xa78b60).setDepth(0);
-        this.add.rectangle(x, 220, 95, 8, 0xa78b60).setDepth(0);
-      }
-    }
-    if (this.index === 7) this.add.rectangle(650, 60, 1300, 120, 0x252735).setDepth(0);
-    if (this.index === 2) {
-      this.add.rectangle(740, 370, 100, 190, 0x463539).setDepth(0);
-      this.add.rectangle(740, 280, 130, 25, 0xc28e60).setDepth(0);
-      this.add.rectangle(690, 375, 20, 180, 0xc28e60).setDepth(0);
-      this.add.rectangle(790, 375, 20, 180, 0xc28e60).setDepth(0);
-    }
-    if (this.index === 8) {
-      this.add.rectangle(1770, 420, 220, 75, 0x775133).setDepth(0);
-      this.add.rectangle(1770, 380, 260, 15, 0xc69860).setDepth(1);
-      this.add.rectangle(1770, 430, 190, 8, 0xc69860).setDepth(1);
-    }
-    if ([1, 6, 7].includes(this.index)) {
-      const spans = this.index === 7 ? [[0, 650], [780, 200], [1100, 230], [1460, 100], [2000, 200]] : [[0, 620], [760, 360], [1250, 350], [1760, 440]];
-      spans.forEach(([x, width]) => this.ground(x, 465, width));
-      if (this.index === 7) [[650, 400, 70], [980, 380, 70], [1330, 400, 70]].forEach(([x, y, w]) => this.ground(x, y, w, 18));
-      else [[650, 400, 70], [1140, 390, 70], [1630, 400, 65]].forEach(([x, y, w]) => this.ground(x, y, w, 18));
-    } else if (this.index === 9) { this.ground(0, 465, 380); this.ground(1280, 465, 920); }
-    else this.ground(0, 465, 2200);
+    if ([1, 6].includes(this.index)) {
+      this.ground(0, 465, 620); this.ground(780, 465, 500); this.ground(660, 400, 70, 18);
+    } else if (this.index === 7) {
+      this.ground(0, 465, 760); this.ground(1140, 465, 140);
+      this.add.rectangle(950, 500, 380, 80, 0x324f91).setDepth(1);
+      this.add.rectangle(220, 60, 440, 120, 0x252735).setDepth(0);
+    } else if (this.index === 9) { this.ground(0, 465, 380); this.ground(850, 465, 430); }
+    else this.ground(0, 465, 1280);
     if (this.index === 0) {
-      this.npc(300, 'WORKER'); this.npc(690, 'CITIZEN'); this.npc(1960, 'WORKERS');
-      this.gate = this.add.rectangle(530, 405, 34, 120, 0x654633).setDepth(6); this.terrain.add(this.gate);
-      [[730, 390, 120], [880, 320, 110], [1030, 250, 150]].forEach(([x, y, w]) => this.ground(x, y, w, 18));
-      this.item(1100, 225, 'water', 0x46bac9);
+      this.npc(300, 'CITIZEN'); this.npc(650, 'CITIZEN'); this.label(1000, 385, 'APPEAL TO THE GODS');
+      this.add.rectangle(1000, 425, 60, 80, 0xbaa17b).setDepth(4);
     } else if (this.index === 1) {
-      this.npc(320, 'SHAMHAT', 0xffd0b0); this.npc(560, 'CAMP'); this.npc(2020, 'SHEPHERD');
+      this.npc(300, 'SHAMHAT', 0xffd0b0); this.npc(560, 'CAMP'); this.npc(1040, 'TRAVELLER');
       for (let i = 0; i < 3; i++) {
-        const d = this.add.container(440 + i * 80, 455).setDepth(5);
+        const d = this.add.container(440 + i * 70, 455).setDepth(5);
         d.add([this.add.rectangle(0, -10, 32, 16, 0xa66e43), this.add.rectangle(15, -24, 12, 20, 0xc99a5e), this.add.rectangle(-10, 3, 5, 18, 0x53352d), this.add.rectangle(10, 3, 5, 18, 0x53352d)]); this.deer.push(d);
       }
     } else if (this.index === 2) {
-      this.enemyArt = new HeroRig(this, false); this.enemyArt.update(740, 465, 0, 0, true, 0); this.label(740, 350, 'ENKIDU / THE DOOR');
+      this.add.rectangle(740, 370, 100, 190, 0x463539).setDepth(0);
+      this.add.rectangle(740, 280, 130, 25, 0xc28e60).setDepth(0);
+      this.enemyArt = new HeroRig(this, false); this.enemyArt.update(740, 465, 0, 0, true, 0); this.label(740, 350, 'THE WEDDING HOUSE');
     } else if (this.index === 4) {
       this.friend = this.npc(190, 'ENKIDU');
       const bull = this.add.container(740, 465).setDepth(9);
@@ -181,31 +157,26 @@ export class Chapter extends Phaser.Scene {
       g.fillStyle(0x252735); g.fillRect(-36, -24, 16, 24); g.fillRect(20, -24, 16, 24);
       g.fillStyle(0xffffff); g.fillRect(-55, -43, 10, 8); g.fillStyle(0x252735); g.fillRect(-55, -41, 4, 4); bull.add(g); this.enemyArt = bull;
     } else if (this.index === 5) {
+      this.add.rectangle(640, 225, 1280, 450, 0x695c55).setDepth(-1);
       this.friend = this.npc(340, 'ENKIDU'); this.friend.root.setAngle(90).setPosition(330, 435);
       this.add.rectangle(340, 453, 120, 20, 0x7d513a).setDepth(4);
-      [[750, 390, 160], [950, 330, 170], [1280, 390, 100], [1430, 310, 130]].forEach(([x, y, w]) => this.ground(x, y, w, 18));
-      this.item(1020, 305, 'water', 0x46bac9); this.item(1490, 285, 'blanket', 0xdc5844);
+      this.label(650, 400, 'STAY WITH ENKIDU');
     } else if (this.index === 6) {
-      this.label(320, 400, 'AN EMPTY PLACE'); this.label(970, 400, 'SHELTER'); this.label(2040, 400, 'TOWARD MASHU');
-      this.add.rectangle(325, 455, 60, 18, 0x775133); this.add.rectangle(960, 425, 35, 80, 0x677081);
+      this.label(300, 400, 'MOURNING ENKIDU'); this.label(840, 400, 'THE WILDERNESS'); this.label(1160, 400, 'MOUNT MASHU');
     } else if (this.index === 7) {
-      this.npc(320, 'SCORPION GUARDIAN', 0xe7b67c); this.npc(1480, 'SIDURI', 0xddbcff); this.npc(2100, 'UR-SHANABI');
-      this.add.rectangle(1780, 500, 440, 80, 0x324f91).setDepth(1);
-      this.boat = this.add.rectangle(1540, 448, 90, 20, 0x9f653d).setDepth(7);
+      this.npc(300, 'SCORPION GUARDIAN', 0xe7b67c); this.npc(650, 'SIDURI', 0xddbcff); this.npc(1200, 'UR-SHANABI');
+      this.boat = this.add.rectangle(780, 448, 90, 20, 0x9f653d).setDepth(7);
     } else if (this.index === 8) {
-      this.npc(300, 'UTNAPISHTIM', 0xc7d9ff);
-      [[520, 390, 140], [780, 315, 140], [1090, 365, 140], [1390, 290, 140], [1670, 370, 200]].forEach(([x, y, w]) => this.ground(x, y, w, 18));
-      this.item(590, 365, 'grain'); this.item(850, 290, 'seed', 0x79af54); this.item(1160, 340, 'tools', 0xcccccc); this.item(1460, 265, 'water', 0x46bac9);
-      this.label(1820, 320, 'ARK'); this.label(2000, 410, 'SLEEPING MAT');
-      this.water = this.add.rectangle(1100, 650, 2200, 260, 0x447cac, 0.8).setDepth(8);
+      this.npc(300, 'UTNAPISHTIM', 0xc7d9ff); this.npc(810, 'UTNAPISHTIM’S WIFE', 0xffd0b0);
+      this.label(650, 410, 'SLEEP TEST'); this.add.rectangle(650, 459, 80, 12, 0xb49a69).setDepth(4);
       this.sleepShade = this.add.rectangle(0, 0, 960, 540, 0x272d48, 0).setOrigin(0).setScrollFactor(0).setDepth(15);
     } else if (this.index === 9) {
-      this.npc(300, 'UR-SHANABI'); this.npc(2080, 'UR-SHANABI');
-      this.add.rectangle(830, 425, 900, 230, 0x286d8c, 0.8).setDepth(1);
-      this.label(850, 290, 'THE DEEP'); this.label(1400, 390, 'BATHING POOL'); this.label(2050, 330, 'THE WALLS OF URUK');
-      this.plant = this.item(900, 430, 'plant', 0x9ee859);
-      this.ground(1800, 390, 120, 18); this.ground(1980, 320, 220, 18);
-      this.serpent = this.add.container(1610, 451).setVisible(false).setDepth(10);
+      this.npc(300, 'UTNAPISHTIM'); const guide = this.npc(1200, 'UR-SHANABI'); guide.root.y = 320;
+      this.add.rectangle(615, 425, 470, 230, 0x286d8c, 0.8).setDepth(1);
+      this.label(650, 290, 'DIVE FOR THE PLANT'); this.label(940, 390, 'BATHING POOL');
+      this.plant = this.item(650, 430, 'plant', 0x9ee859);
+      this.ground(1010, 390, 110, 18); this.ground(1150, 320, 130, 18);
+      this.serpent = this.add.container(1080, 451).setVisible(false).setDepth(10);
       this.serpent.add([this.add.rectangle(0, 0, 70, 10, 0x79af54), this.add.rectangle(-32, -5, 16, 15, 0xa0d05b), this.add.rectangle(-37, -8, 3, 3, 0x252735)]);
     }
   }
@@ -220,7 +191,7 @@ export class Chapter extends Phaser.Scene {
     this.talk(knot, () => {
       this.complete = true; this.physics.pause(); $('#ending').hidden = false;
       $('#ending h2').textContent = this.index === 9 ? 'BACK TO URUK' : 'EPISODE COMPLETE';
-      $('#ending-text').textContent = this.index === 9 ? 'The wall remains. Gilgamesh returns mortal, with a different understanding of what can endure.' : this.episode.theme;
+      $('#ending-text').textContent = this.index === 9 ? 'Gilgamesh returns to Uruk with Ur-shanabi. He has neither immortality nor the plant.' : this.episode.theme;
       window.dispatchEvent(new CustomEvent('gilgamesh-complete', { detail: this.index }));
     });
   }
@@ -231,7 +202,7 @@ export class Chapter extends Phaser.Scene {
   }
   sources() {
     this.modal = true; this.physics.pause(); $('#modal').hidden = false;
-    $('#modal-content').innerHTML = '<h2>CONTROLS / CREDITS</h2><p>Arrows or A/D: move. Up/Space: jump. E: speak or interact. X: use strength. Down/S: dive. Escape: pause. Every episode can be selected from the menu.</p><p>Phaser handles movement and rendering; Ink/inkjs runs dialogue. Environment tiles: Kenney Pixel Platformer 1.2, CC0. Small-grid characters and synthesized sound are original code. No Nintendo assets are used.</p><p>Quotations show their supplied page, tablet and line references. Supplied wording has not been independently checked against the edition. Suspect words are omitted using labelled excerpts; the complete transcription remains in docs/QUOTE_CATALOGUE.md. Other dialogue and the minigames are original adaptations.</p><p>Care cannot cure Enkidu; the sleep trial and serpent loss follow fixed literary outcomes. Those scenes do not hide a winning input. Your choices change the conversation.</p>';
+    $('#modal-content').innerHTML = '<h2>CONTROLS / CREDITS</h2><p>Arrows or A/D: move. Up/Space: jump. E: speak or interact. X: use strength. Down/S: dive. Escape: pause. Every episode can be selected from the menu.</p><p>Phaser handles movement and rendering; Ink/inkjs runs dialogue. Environment tiles: Kenney Pixel Platformer 1.2, CC0. Small-grid characters and synthesized sound are original code. No Nintendo assets are used.</p><p>Quotations show their supplied page, tablet and line references. Supplied wording has not been independently checked against the edition. Suspect words are omitted using labelled excerpts; the complete transcription remains in docs/QUOTE_CATALOGUE.md. Other dialogue and the minigames are original adaptations.</p><p>Events follow the epic. Platform jumps, battle hit counts and three punting strokes are compressed game representations. Enkidu dies, Gilgamesh falls asleep immediately, and the snake takes the plant while he bathes.</p>';
   }
   hit() {
     if (this.timeActive - this.lastHit < 1200) return;
@@ -276,11 +247,11 @@ export class Chapter extends Phaser.Scene {
         if (!wrestling) { this.crackX = this.player.x; this.crackDue = now + 800; this.crack?.destroy(); this.crack = this.add.rectangle(this.crackX, 462, 75, 6, 0xf8cb45).setDepth(10); }
       }
     } else {
-      this.banner.setText(wrestling ? `X / MEET HIS STRENGTH  ${this.hits}/3` : this.held ? 'ENKIDU HOLDS IT / X BESIDE THE BULL' : 'E BESIDE ENKIDU / THEN X BESIDE THE BULL');
+      this.banner.setText(wrestling ? `X / MEET HIS STRENGTH  ${this.hits}/2` : this.held ? 'ENKIDU HOLDS IT / X BESIDE THE BULL' : 'E BESIDE ENKIDU / THEN X BESIDE THE BULL');
       if (!wrestling && this.near(190) && interact) { this.held = true; this.fx.burst(190, 400, 0xf8cb45); }
       if (attack && Math.abs(this.player.x - this.enemyX) < (wrestling ? 95 : 125) && this.player.y > 365 && (wrestling || this.held)) {
         this.hits++; this.fx.burst(this.enemyX, 410, 0xf8cb45, 12, 50); audio.note(180);
-        if (this.hits >= (wrestling ? 3 : 4)) { this.finish(wrestling ? 'e2_mid' : 'e4_end'); return; }
+        if (this.hits >= 2) { this.finish(wrestling ? 'e2_mid' : 'e4_end'); return; }
         this.enemyState = 'warn'; this.enemyDue = now + 1000;
       } else if (now > this.enemyDue) { this.enemyState = 'warn'; this.enemyDue = now + 1000; }
     }
@@ -290,86 +261,78 @@ export class Chapter extends Phaser.Scene {
     }
     if (this.enemyArt instanceof HeroRig) this.enemyArt.update(this.enemyX, 465, this.enemyState === 'charge' ? this.enemyDirection * 250 : 0, 0, true, now, 9999, 9999, this.player.x < this.enemyX ? -1 : 1);
     else this.enemyArt?.setPosition(this.enemyX, 465).setScale(this.enemyDirection < 0 ? 1 : -1, 1);
-    this.objective(wrestling ? `Matched exchanges ${this.hits}/3` : `Shared attacks ${this.hits}/4`);
+    this.objective(wrestling ? `Matched exchanges ${this.hits}/2` : `Shared attacks ${this.hits}/2`);
   }
   advance(interact: boolean, attack: boolean, delta: number) {
     const i = this.index, phase = this.phase, now = this.timeActive;
     if (phase === 0) {
       this.prompt(i === 4 ? 190 : i === 5 ? 340 : 300, 'SPEAK', interact, () => {
         this.phase = 1;
-        this.talk(`e${i}_intro`, () => { this.enemyDue = this.timeActive + 1300; this.floodStart = this.timeActive; this.breath = this.timeActive; this.objective(["Hold X beside the fallen beam", "Reach the human camp / E for bread", "Meet Enkidu’s rush, then counter with X", "", "Jump the charge / work with Enkidu", "Bring water from the upper shelf", "Cross the broken path / rest at the shelter", "Cross the dark ledges / find Siduri", "Gather four provisions / board the ark", "Dive for the plant / surface at the far bank"][this.index]); });
+        this.talk(`e${i}_intro`, () => {
+          this.enemyDue = this.timeActive + 1000; this.breath = this.timeActive;
+          this.objective(['Hear the second citizen', 'Reach the shepherds’ camp', 'Jump the rush / X during his pause', '', 'Jump the charge / E beside Enkidu / X near the Bull', 'E / Listen to Enkidu', 'Cross the gap / continue through the wilderness', 'Meet Siduri at the shore', 'E at the mat / begin the sleep test', 'Down/S: dive / Up: surface / collect the plant'][i]);
+        });
       }); return;
     }
     if (i === 0) {
-      if (phase === 1 && this.gate) {
-        this.objective('Hold X beside the fallen beam');
-        if (this.near(475) && (this.keys.X.isDown || this.pointer.attack)) { this.lift += delta; this.gate.y = 405 - Math.min(this.lift / 12, 100); (this.gate.body as Phaser.Physics.Arcade.StaticBody).updateFromGameObject(); }
-        if (this.lift > 1200) { this.gate.destroy(); this.gate = undefined; this.phase = 2; this.objective('Speak to the citizen beyond the gate'); }
-      } else if (phase === 2) this.prompt(690, 'LISTEN', interact, () => { this.phase = 3; this.talk('e0_mid', () => this.objective('Climb to the water / carry it to the workers')); });
-      else if (phase === 3) { this.collect('water'); if (this.collected) this.prompt(1960, 'GIVE WATER / LISTEN', interact, () => this.finish('e0_end')); }
+      if (phase === 1) this.prompt(650, 'HEAR THE COMPLAINT', interact, () => { this.phase = 2; this.talk('e0_mid', () => this.objective('Hear the appeal to the gods')); });
+      else this.prompt(1000, 'THE GODS RESPOND', interact, () => this.finish('e0_end'));
     } else if (i === 1) {
       this.deer.forEach(d => { if (this.player.x > 200) d.x += delta * 0.38; });
-      if (phase === 1) this.prompt(560, 'BREAD AT THE CAMP', interact, () => { this.phase = 2; this.checkpoint = 560; this.talk('e1_mid', () => this.objective('Carry grain across the ledges / reach the shepherd')); });
-      else this.prompt(2020, 'JOIN THE WATCH', interact, () => this.finish('e1_end'));
+      if (phase === 1) this.prompt(560, 'BREAD / BEER / CLOTHES', interact, () => { this.phase = 2; this.checkpoint = 560; this.talk('e1_mid', () => this.objective('Meet the traveller going to Uruk')); });
+      else this.prompt(1040, 'NEWS FROM URUK', interact, () => this.finish('e1_end'));
     } else if (i === 2 || i === 4) this.encounter(delta, interact, attack);
     else if (i === 5) {
-      if (phase === 1) { this.objective('Bring water from the upper shelf'); this.collect('water'); if (this.collectibles[0].taken) this.prompt(340, 'OFFER WATER', interact, () => { this.phase = 2; this.talk('e5_water'); }); }
-      else if (phase === 2) { this.objective('Bring the blanket / return to Enkidu'); this.collect('blanket'); if (this.collectibles[1].taken) this.prompt(340, 'COVER HIM', interact, () => { this.phase = 3; this.talk('e5_blanket'); }); }
-      else { this.objective('Stay beside Enkidu'); this.prompt(340, 'SIT WITH HIM', interact, () => this.finish('e5_end')); }
-      if (attack) this.banner.setText('STRENGTH CANNOT CURE THIS. YOU CAN STAY.');
+      if (phase === 1) this.prompt(340, 'LISTEN', interact, () => { this.phase = 2; this.talk('e5_listen', () => this.objective('E / Stay beside Enkidu')); });
+      else this.prompt(340, 'STAY BESIDE HIM', interact, () => this.finish('e5_end'));
+      if (attack) this.banner.setText('An axe cannot help him here.');
     } else if (i === 6) {
-      this.banner.setText(Math.sin(now / 1800) > 0.4 ? 'HEADWIND / KEEP YOUR FOOTING' : 'A MOMENT OF SHELTER');
-      if (phase === 1) this.prompt(970, 'REST / REMEMBER', interact, () => { this.phase = 2; this.checkpoint = 970; this.talk('e6_mid'); });
-      else this.prompt(2040, 'CONTINUE TOWARD MASHU', interact, () => this.finish('e6_end'));
+      if (phase === 1) this.prompt(840, 'CONTINUE THE JOURNEY', interact, () => { this.phase = 2; this.checkpoint = 840; this.talk('e6_mid', () => this.objective('Reach Mount Mashu')); });
+      else this.prompt(1160, 'MOUNT MASHU', interact, () => this.finish('e6_end'));
     } else if (i === 7) {
-      if (phase === 1) this.prompt(1480, 'SIDURI / UR-SHANABI', interact, () => { this.phase = 2; this.checkpoint = 1480; this.talk('e7_mid', () => { this.player.setPosition(1540, 410); (this.player.body as Phaser.Physics.Arcade.Body).setAllowGravity(false); }); });
+      if (phase === 1) this.prompt(650, 'ASK SIDURI', interact, () => { this.phase = 2; this.checkpoint = 650; this.talk('e7_mid', () => { this.player.setPosition(780, 410); (this.player.body as Phaser.Physics.Arcade.Body).setAllowGravity(false); this.objective('E when green / three strokes represent the longer crossing'); }); });
       else if (phase === 2) {
-        this.player.setVelocity(0).setAccelerationX(0); this.player.setPosition(1540 + this.strokes * 100, 410); this.boat!.x = this.player.x;
-        const beat = now % 1400; const ready = beat > 550 && beat < 1100;
-        this.banner.setText(`${ready ? '[ E / ROW NOW ]' : '[ WAIT FOR GREEN ]'}  ${this.strokes}/5`).setColor(ready ? '#9ee859' : '#ffffff');
+        this.player.setVelocity(0).setAccelerationX(0); this.player.setPosition(780 + this.strokes * 120, 410); this.boat!.x = this.player.x;
+        const beat = now % 1400, ready = beat > 550 && beat < 1100;
+        this.banner.setText(`${ready ? '[ E / PUSH WITH THE POLE ]' : '[ WAIT FOR GREEN ]'}  ${this.strokes}/3`).setColor(ready ? '#9ee859' : '#ffffff');
         if (interact) {
           if (ready) { this.strokes++; audio.note(330); } else { this.strokes = 0; this.fx.burst(this.player.x, 448, 0x46bac9); }
-          if (this.strokes === 5) { this.phase = 3; this.checkpoint = 2050; this.player.setPosition(2050, 410); (this.player.body as Phaser.Physics.Arcade.Body).setAllowGravity(true); this.banner.setText(''); }
+          if (this.strokes === 3) { this.phase = 3; this.checkpoint = 1200; this.player.setPosition(1200, 410); this.boat!.x = 1200; (this.player.body as Phaser.Physics.Arcade.Body).setAllowGravity(true); this.banner.setText(''); }
         }
-      } else this.prompt(2100, 'THE FARTHER SHORE', interact, () => this.finish('e7_end'));
+      } else this.prompt(1200, 'REACH UTNAPISHTIM', interact, () => this.finish('e7_end'));
     } else if (i === 8) {
-      if (phase === 1) {
-        this.collect(); const remaining = Math.max(0, 38 - (now - this.floodStart) / 1000);
-        this.water!.y = 650 - (38 - remaining) * 4;
-        this.banner.setText(`PROVISIONS ${this.collected}/4 / FLOOD ${Math.ceil(remaining)}s`);
-        if (remaining === 0) { this.floodStart = now; this.collected = 0; this.collectibles.forEach(p => { p.taken = false; p.image.setVisible(true); }); this.player.setPosition(350, 400); this.objective('The flood overtook this retelling. Try the ark route again.'); }
-        if (this.collected === 4) this.prompt(1800, 'BOARD THE ARK', interact, () => { this.phase = 2; this.water!.setVisible(false); this.talk('e8_mid', () => this.objective('Sit on the sleeping mat')); }, 340);
-      } else if (phase === 2) this.prompt(2000, 'TRY TO STAY AWAKE', interact, () => { this.phase = 3; this.sleepStart = now; this.sleepResists = 0; this.rig.root.scaleY = 0.7; this.player.setPosition(2000, 438); });
+      if (phase === 1) this.prompt(650, 'SIT DOWN', interact, () => {
+        this.phase = 2; this.player.setPosition(650, 438); this.rig.root.scaleY = 0.7;
+        this.talk('e8_mid', () => { this.phase = 3; this.sleepStart = this.timeActive; this.sleepShade!.setAlpha(0.55); this.objective('Gilgamesh is asleep. Watch the days pass.'); });
+      });
       else if (phase === 3) {
         this.player.setVelocity(0).setAccelerationX(0);
-        if (interact) { this.sleepResists++; audio.note(200); }
-        const age = now - this.sleepStart; const days = Math.min(7, Math.floor(age / 1300));
-        while (this.bread.length < days) this.bread.push(this.add.rectangle(1880 + this.bread.length * 25, 451, 18, 10, 0xd3ad65).setDepth(10));
-        this.sleepShade!.setAlpha(Math.min(0.65, age / 14000));
-        this.banner.setText(`SLEEP APPROACHES / ${days} LOAVES / EFFORT ${this.sleepResists}`);
-        if (age > 9400) { this.sleepShade!.setAlpha(0.2); this.finish('e8_end'); }
+        const age = now - this.sleepStart, days = Math.min(7, Math.floor(age / 500));
+        while (this.bread.length < days) this.bread.push(this.add.rectangle(520 + this.bread.length * 25, 451, 18, 10, 0xd3ad65).setDepth(10));
+        this.banner.setText(`ASLEEP / DAY ${days} / ${days} LOAVES`);
+        if (age > 3800) { this.sleepShade!.setAlpha(0); this.finish('e8_end'); }
       }
     } else if (i === 9) {
       if (phase === 1) {
-        if (this.player.x > 380 && this.player.x < 1280) {
+        if (this.player.x > 380 && this.player.x < 850) {
           if (!this.swim) { this.swim = true; this.breath = now; }
           (this.player.body as Phaser.Physics.Arcade.Body).setAllowGravity(false);
           const up = this.keys.UP.isDown || this.keys.W.isDown || this.keys.SPACE.isDown || this.pointer.jump;
           const down = this.keys.DOWN.isDown || this.keys.S.isDown || this.pointer.down;
           this.player.setVelocityY(up ? -150 : down ? 150 : 25); this.player.y = Phaser.Math.Clamp(this.player.y, 310, 490);
-          this.banner.setText(`BREATH ${Math.max(0, Math.ceil(18 - (now - this.breath) / 1000))} / ${this.collected ? 'PLANT FOUND / SURFACE AT FAR BANK' : 'FIND THE PLANT'}`);
-          this.collect('plant'); if (now - this.breath > 18000) this.resetFall();
+          this.banner.setText(`BREATH ${Math.max(0, Math.ceil(12 - (now - this.breath) / 1000))} / ${this.collected ? 'PLANT FOUND / UP TO SURFACE' : 'DOWN TO THE PLANT'}`);
+          this.collect('plant'); if (now - this.breath > 12000) this.resetFall();
         } else { this.swim = false; (this.player.body as Phaser.Physics.Arcade.Body).setAllowGravity(true); }
-        if (this.collected) this.prompt(1400, 'REST AT THE POOL', interact, () => { this.phase = 2; this.checkpoint = 1400; this.talk('e9_mid'); });
-      } else if (phase === 2) this.prompt(1400, 'SET DOWN THE PLANT / BATHE', interact, () => {
-        this.phase = 3; this.lossDue = now + 2200; this.plant!.setVisible(true).setPosition(1450, 440);
-        this.serpent!.setVisible(true); this.tweens.add({ targets: this.serpent, x: 1450, duration: 1300 });
-        this.player.setVelocity(0); this.objective('The serpent takes the plant. There is no saving input.');
+        if (this.collected) this.prompt(940, 'ON THE ROAD HOME', interact, () => { this.phase = 2; this.checkpoint = 940; this.talk('e9_mid', () => this.objective('E / Bathe at the pool')); });
+      } else if (phase === 2) this.prompt(940, 'BATHE', interact, () => {
+        this.phase = 3; this.lossDue = now + 1400; this.plant!.setVisible(true).setPosition(970, 440);
+        this.serpent!.setVisible(true); this.tweens.add({ targets: this.serpent, x: 970, duration: 900 });
+        this.player.setVelocity(0); this.objective('While Gilgamesh bathes, the snake takes the plant.');
       });
       else if (phase === 3) {
         this.player.setVelocity(0).setAccelerationX(0);
-        if (now > this.lossDue) { this.phase = 4; this.plant!.setVisible(false); this.tweens.add({ targets: this.serpent, x: 1700, alpha: 0, duration: 700 }); this.talk('e9_loss', () => this.objective('Climb the walls / speak to Ur-shanabi')); }
-      } else this.prompt(2080, 'SURVEY THE BRICKWORK', interact, () => this.finish('e9_end'), 294);
+        if (now > this.lossDue) { this.phase = 4; this.plant!.setVisible(false); this.tweens.add({ targets: this.serpent, x: 1100, alpha: 0, duration: 500 }); this.talk('e9_loss', () => this.objective('Return to Uruk / climb the wall')); }
+      } else this.prompt(1200, 'SHOW UR-SHANABI THE WALLS', interact, () => this.finish('e9_end'), 294);
     }
   }
   update(_time: number, delta: number) {
@@ -385,8 +348,8 @@ export class Chapter extends Phaser.Scene {
     const direction = (right ? 1 : 0) - (left ? 1 : 0);
     const locked = (this.index === 7 && this.phase === 2) || (this.index === 8 && this.phase === 3) || (this.index === 9 && this.phase === 3);
     this.player.setAccelerationX(locked ? 0 : direction * 1500).setDragX(1700);
-    this.player.setMaxVelocity(this.index === 1 && this.phase > 1 ? 245 : 310, 800);
-    if (this.index === 6 && Math.sin(this.timeActive / 1800) > 0.4) this.player.setAccelerationX(direction * 1500 - 550);
+    this.player.setMaxVelocity(310, 800);
+    
     if (body.blocked.down) this.lastGround = this.timeActive;
     if (jumping && !this.jumpDown) this.jumpBuffer = this.timeActive;
     if (!locked && !this.swim && this.timeActive - this.jumpBuffer < 130 && this.timeActive - this.lastGround < 100) { this.player.setVelocityY(-540); this.jumpBuffer = -9999; this.lastGround = -9999; audio.note(270); }

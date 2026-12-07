@@ -47,20 +47,17 @@ try {
     console.log(`PASS episode ${index + 1}`);
   }
   await start(0);
-  await warp(475); await key('x', 1500);
-  assert.equal(await page.evaluate(() => window.chapter().phase), 2);
-  await speak(690); await warp(1100,225); await page.waitForTimeout(150);
-  assert.equal(await page.evaluate(() => window.chapter().collected), 1);
-  await speak(1960); await finished(0);
+  assert.equal(await page.evaluate(() => window.chapter().physics.world.bounds.width), 1280);
+  await speak(650); await speak(1000); await finished(0);
 
   await start(1); await speak(560);
   const before = await page.evaluate(() => window.chapter().deer[0].x);
   await page.waitForTimeout(200);
   assert.ok((await page.evaluate(() => window.chapter().deer[0].x)) > before);
-  await speak(2020); await finished(1);
+  await speak(1040); await finished(1);
 
   await start(2);
-  for (let hit = 0; hit < 3; hit++) {
+  for (let hit = 0; hit < 2; hit++) {
     await page.evaluate(() => { const w = window.chapter(); w.enemyX = 320; w.enemyState = 'rest'; w.enemyDue = w.timeActive + 5000; });
     await warp(280); await key('x');
   }
@@ -70,7 +67,7 @@ try {
   // A solo hit cannot harm the bull; Enkidu's hold is a required mechanic.
   await page.evaluate(() => { const w = window.chapter(); w.enemyX = 320; w.enemyState = 'rest'; w.enemyDue = w.timeActive + 8000; });
   await warp(290); await key('x'); assert.equal(await page.evaluate(() => window.chapter().hits), 0);
-  for (let hit = 0; hit < 4; hit++) {
+  for (let hit = 0; hit < 2; hit++) {
     await page.evaluate(() => { const w = window.chapter(); w.enemyX = 360; w.enemyState = 'rest'; w.enemyDue = w.timeActive + 8000; });
     await warp(190); await key('e'); await warp(310); await key('x');
   }
@@ -78,44 +75,41 @@ try {
 
   await start(5, 340); await key('x');
   assert.equal(await page.evaluate(() => window.chapter().phase), 1);
-  await warp(1020,305); await speak(340);
+  await speak(340);
   assert.equal(await page.evaluate(() => window.chapter().phase), 2);
-  await warp(1490,285); await speak(340); await speak(340); await finished(5);
+  await speak(340); await finished(5);
 
-  await start(6); await speak(970);
-  assert.equal(await page.evaluate(() => window.chapter().checkpoint), 970);
-  await speak(2040); await finished(6);
+  await start(6); await speak(840);
+  assert.equal(await page.evaluate(() => window.chapter().checkpoint), 840);
+  await speak(1160); await finished(6);
 
-  await start(7); await speak(1480);
+  await start(7); await speak(650);
   await page.evaluate(() => { const w = window.chapter(); w.timeActive = Math.ceil(w.timeActive / 1400) * 1400; });
   await key('e'); assert.equal(await page.evaluate(() => window.chapter().strokes), 0);
-  for (let stroke = 0; stroke < 5; stroke++) {
+  for (let stroke = 0; stroke < 3; stroke++) {
     await page.evaluate(() => { const w = window.chapter(); w.timeActive = Math.ceil(w.timeActive / 1400) * 1400 + 650; }); await key('e');
   }
   assert.equal(await page.evaluate(() => window.chapter().phase), 3);
-  assert.equal(await page.evaluate(() => window.chapter().checkpoint), 2050);
-  await speak(2100); await finished(7);
+  assert.equal(await page.evaluate(() => window.chapter().checkpoint), 1200);
+  await speak(1200); await finished(7);
 
-  await start(8);
-  await page.evaluate(() => { const w = window.chapter(); w.floodStart = w.timeActive - 39000; }); await page.waitForTimeout(100);
-  assert.equal(await page.evaluate(() => window.chapter().collected), 0);
-  for (const [x,y] of [[590,365],[850,290],[1160,340],[1460,265]]) await warp(x,y);
-  assert.equal(await page.evaluate(() => window.chapter().collected), 4);
-  await speak(1800,340); await warp(2000); await key('e');
+  await start(8); await speak(650);
   assert.equal(await page.evaluate(() => window.chapter().phase), 3);
+  const asleepAt = await page.evaluate(() => window.chapter().sleepStart);
   await key('e'); await key('e');
-  await page.evaluate(() => { const w = window.chapter(); w.timeActive = w.sleepStart + 9500; }); await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => window.chapter().sleepStart), asleepAt, 'Input cannot delay the immediate sleep');
+  await page.evaluate(() => { const w = window.chapter(); w.timeActive = w.sleepStart + 3900; }); await page.waitForTimeout(100);
   assert.equal(await page.evaluate(() => window.chapter().bread.length), 7);
   await talk(); await finished(8);
 
   await start(9); await warp(600,380);
   assert.equal(await page.evaluate(() => window.chapter().swim), true);
-  await warp(900,430); assert.equal(await page.evaluate(() => window.chapter().collected), 1);
-  await speak(1400); assert.equal(await page.evaluate(() => window.chapter().checkpoint), 1400); await warp(1400); await key('e');
+  await warp(650,430); assert.equal(await page.evaluate(() => window.chapter().collected), 1);
+  await speak(940); assert.equal(await page.evaluate(() => window.chapter().checkpoint), 940); await warp(940); await key('e');
   assert.equal(await page.evaluate(() => window.chapter().phase), 3);
   await key('x'); assert.equal(await page.evaluate(() => window.chapter().phase), 3);
   await page.evaluate(() => { const w = window.chapter(); w.lossDue = w.timeActive + 10; }); await page.waitForTimeout(150);
-  await talk(); await speak(2080,294); await finished(9);
+  await talk(); await speak(1200,294); await finished(9);
 
   // Repeated scene switches reset state and preserve the permanent dialogue area.
   await start(0); await page.screenshot({ path:'test-results/campaign-uruk.png' });

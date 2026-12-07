@@ -76,29 +76,24 @@ try {
     await page.waitForTimeout(300);
   }
   await dialogue();
-  await page.keyboard.down("d");
-  await page.waitForTimeout(500);
-  await page.keyboard.up("d");
-  if ((await page.evaluate(() => window.cedar().player.x)) < 150)
-    throw Error("Movement failed");
+  await page.waitForTimeout(300);
+  await dialogue();
+  // Exercise the shortened approach with actual keyboard input.
+  await warp(2290);
+  await page.keyboard.down("d"); await page.keyboard.down(" ");
+  await page.waitForTimeout(800);
+  await page.keyboard.up(" "); await page.keyboard.up("d");
+  await page.waitForTimeout(150);
+  if ((await page.evaluate(() => window.cedar().player.x)) < 2470)
+    throw Error("Short approach gap is not reachable");
+  // Sample grounded walking on the safe arena approach, clear of thorns.
+  await warp(2710);
+  await page.keyboard.down("d"); await page.waitForTimeout(170);
   const pose1 = await page.evaluate(() => window.cedar().rig.leftLeg.rotation);
-  await page.keyboard.down("d");
   await page.waitForTimeout(130);
   const pose2 = await page.evaluate(() => window.cedar().rig.leftLeg.rotation);
   await page.keyboard.up("d");
   if (pose1 === pose2) throw Error("Walk rig frozen");
-  await warp(760);
-  await key("e");
-  await page.locator("#dialogue").waitFor({ state: "visible" });
-  await dialogue();
-  if ((await page.evaluate(() => window.cedar().bridge.width)) !== 66)
-    throw Error("Preserve-tree route must use separated beams");
-  await warp(1270);
-  await page.locator("#dialogue").waitFor({ state: "visible" });
-  await dialogue();
-  await warp(2050);
-  await page.locator("#dialogue").waitFor({ state: "visible" });
-  await dialogue();
   await warp(2700);
   await key("e");
   await page.locator("#dialogue").waitFor({ state: "visible" });
@@ -122,8 +117,8 @@ try {
   if (await page.locator("#modal").isHidden())
     throw Error("Sources panel failed");
   await page.click("#close");
-  // Directly exercise all six valid strikes; attack cycle timing is tested separately below.
-  for (let i = 0; i < 6; i++)
+  // Directly exercise all three valid strikes; attack cycle timing is tested separately below.
+  for (let i = 0; i < 3; i++)
     await page.evaluate(() => {
       const w = window.cedar();
       w.player.setPosition(3330, 410).setFlipX(false);
@@ -146,25 +141,16 @@ try {
   await page.waitForFunction(() => window.cedar?.()?.player);
   await page.click("#resume");
   if (await page.locator("#ending").isHidden()) throw Error("Resume failed");
-  // Fresh run: the cut-tree path must require an actual attack and produce the easier crossing.
+  // Fresh run starts at the shortened forest approach.
   await page.click("#restart");
   await page.waitForFunction(() => window.cedar?.()?.player);
   await page.click("#start");
-  await dialogue();
-  await warp(760);
-  await key("e");
-  await page.locator("#dialogue").waitFor({ state: "visible" });
-  await dialogue(1);
-  if ((await page.evaluate(() => window.cedar().phase)) !== "cut")
-    throw Error("Cut choice skipped action");
-  await key("x");
-  if ((await page.evaluate(() => window.cedar().bridge.width)) !== 300)
-    throw Error("Tree attack did not create continuous crossing");
+  await dialogue(); await page.waitForTimeout(300); await dialogue();
   // Damage cooldown/reset, multi-wave and falling-rock phase, and pause freeze.
   await page.evaluate(() => {
     const w = window.cedar();
     w.startBattle();
-    w.bossHealth = 3;
+    w.bossHealth = 1;
     w.bossState = "warn";
     w.bossTimer = 0;
   });
@@ -193,7 +179,7 @@ try {
     !(await page.evaluate(
       () =>
         window.cedar().health === 3 &&
-        window.cedar().bossHealth === 6 &&
+        window.cedar().bossHealth === 3 &&
         window.cedar().rocks.length === 0,
     ))
   )
@@ -217,7 +203,7 @@ try {
   await dialogue();
   if (errors.length) throw Error(errors.join("\n"));
   console.log(
-    "PASS: animated movement; attributed quotes; both crossing choices; forest/dream conversations; Shamash; six-hit battle; playable door aftermath; save/resume; damage reset; phase-two hazards; pause; narrow viewport; no browser exceptions.",
+    "PASS: animated movement; attributed quotes; short approach; dream conversation; Shamash; three-hit battle; playable door aftermath; save/resume; damage reset; phase-two hazards; pause; narrow viewport; no browser exceptions.",
   );
 } finally {
   await browser.close();

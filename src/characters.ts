@@ -42,7 +42,8 @@ export const supportingCast: Record<string, PixelArt> = {
   ISHTAR: { ...woman, palette: { ...palette, h: '#bc783e', l: '#ffe0a6' } },
   UTNAPISHTIM: elder, 'UR-SHANABI': { ...elder, palette: { ...palette, w: '#b4c6ae' } },
   WORKER: villager, WORKERS: villager, CITIZEN: villager, CITIZENS: villager,
-  SHEPHERD: villager, CAMP: villager,
+  SHEPHERD: villager, CAMP: villager, TRAVELLER: villager,
+  "UTNAPISHTIM’S WIFE": woman,
   'SCORPION GUARDIAN': { ...cast.HUMBABA, palette: { ...palette, v: '#c79a5a', m: '#80593c' } },
 };
 export const allCast: Record<string, PixelArt> = { ...cast, ...supportingCast };

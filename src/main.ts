@@ -7,7 +7,7 @@ import { episodes } from "./episodes";
 import { HeroRig, Effects, guardianRig } from "./presentation";
 const $ = (s: string) => document.querySelector<HTMLElement>(s)!;
 const sound = soundscape;
-const SAVE = "gilgamesh.cedar.v2";
+const SAVE = "gilgamesh.cedar.short.v1";
 type Progress = {
   checkpoint: "entry" | "bridge" | "arena" | "complete";
   response: string;
@@ -66,7 +66,7 @@ class Forest extends Phaser.Scene {
   phase = "entry";
   checkpoint = 120;
   health = 3;
-  bossHealth = 6;
+  bossHealth = 3;
   rig!: HeroRig;
   friendRig!: HeroRig;
   fx!: Effects;
@@ -120,7 +120,7 @@ class Forest extends Phaser.Scene {
     this.fx = new Effects(this);
     this.drawWorld();
     this.createTextures();
-    this.physics.world.setBounds(0, 0, 3840, 650);
+    this.physics.world.setBounds(2200, 0, 1640, 650);
     this.terrain = this.physics.add.staticGroup();
     const map = this.cache.json.get("map");
     for (const r of map.layers[0].objects) {
@@ -159,7 +159,7 @@ class Forest extends Phaser.Scene {
       }
     }
     this.player = this.physics.add
-      .sprite(120, 438, "hero")
+      .sprite(2250, 438, "hero")
       .setDepth(10)
       .setCollideWorldBounds(true);
     this.player.body!.setSize(22, 52);
@@ -168,10 +168,10 @@ class Forest extends Phaser.Scene {
     this.player.setAlpha(0);
     this.rig = new HeroRig(this, true);
     this.friendRig = new HeroRig(this, false);
-    this.rig.update(120, 465, 0, 0, true, 0);
-    this.friendRig.update(70, 465, 0, 0, true, 0);
+    this.rig.update(2250, 465, 0, 0, true, 0);
+    this.friendRig.update(2210, 465, 0, 0, true, 0);
     this.physics.add.collider(this.player, this.terrain);
-    this.companion = this.add.container(70, 465);
+    this.companion = this.add.container(2210, 465);
     this.tree = this.add.container(815, 465).setDepth(7);
     this.tree.add([
       this.add.rectangle(0, -65, 23, 130, 0x696345),
@@ -182,7 +182,7 @@ class Forest extends Phaser.Scene {
       .setDepth(7);
     this.support = this.add.circle(3070, 458, 37, 0xd4c57f, 0.15).setDepth(6);
     this.boss = this.guardian(3440, 465).setDepth(8);
-    this.cameras.main.setBounds(0, 0, 3840, 540);
+    this.cameras.main.setBounds(2100, 0, 1740, 540);
     this.cameras.main.startFollow(this.player, true, 0.08, 0.08, -220, 0);
     this.keys = this.input.keyboard!.addKeys(
       "A,D,W,SPACE,E,X,J,ESC,LEFT,RIGHT,UP",
@@ -370,81 +370,37 @@ class Forest extends Phaser.Scene {
         /* Incompatible story: resume the spatial checkpoint with default dialogue flags. */
       }
     }
-    this.seenForest = s?.seenForest || false;
+    this.seenForest = true;
     this.seenDream = s?.seenDream || false;
+    this.phase = "crossed";
+    this.checkpoint = 2250;
+    this.player.setPosition(2250, 410);
     if (s?.checkpoint === "complete") {
       this.showEnd(s.response);
       return;
     }
-    if (s?.checkpoint === "bridge" || s?.checkpoint === "arena") {
-      this.openBridge(
-        Boolean(this.narrative.story.variablesState["wounded_tree"]),
-      );
-      this.phase = "crossed";
-      this.checkpoint = 1250;
-      this.player.setPosition(1250, 400);
-      if (s.checkpoint === "arena") {
-        this.phase = "battle";
-        this.checkpoint = 3050;
-        this.player.setPosition(3050, 400);
-        this.bossTimer = this.playTime + 1600;
-        this.cameras.main.stopFollow();
-        this.cameras.main.setScroll(2880, 0);
-      }
+    if (s?.checkpoint === "arena") {
+      this.phase = "battle";
+      this.checkpoint = 3050;
+      this.player.setPosition(3050, 410);
+      this.bossTimer = this.playTime + 1600;
+      this.cameras.main.stopFollow();
+      this.cameras.main.setScroll(2880, 0);
     } else {
       save({ checkpoint: "entry", response: "" });
       this.talk("arrival", () => {});
     }
-    this.objective(
-      this.phase === "battle"
-        ? "Jump the shockwave · X when the guardian rests"
-        : "Walk with Enkidu · find a way across",
-    );
+    this.objective(this.phase === "battle"
+      ? "Jump roots · E beside Enkidu for Shamash · X to strike"
+      : "Jump the gap · E to confront Humbaba");
   }
+
   talk(knot: string, cb: () => void) {
     this.callback = cb;
     this.player.setVelocity(0).setAccelerationX(0);
     this.physics.pause();
     this.narrative.start(knot);
     $("#prompt").textContent = "";
-  }
-  openBridge(cut = false) {
-    if (this.bridge) return;
-    if (cut) {
-      this.bridge = this.add
-        .rectangle(1000, 475, 300, 20, 0x8b7953)
-        .setDepth(5);
-      this.terrain.add(this.bridge);
-      this.chopped = true;
-      this.tweens.add({
-        targets: this.tree,
-        angle: 85,
-        duration: 700,
-        ease: "Cubic.easeIn",
-        onComplete: () => {
-          this.fx.burst(900, 450, 0xb9a06e, 35, 120);
-          this.cameras.main.shake(180, 0.004);
-        },
-      });
-    } else {
-      // Three separated beams: intentional jump sequence, not a continuous bridge.
-      for (const [x, y] of [
-        [895, 445],
-        [1000, 405],
-        [1100, 445],
-      ]) {
-        const beam = this.add.rectangle(x, y, 66, 16, 0x9c8b60).setDepth(5);
-        this.terrain.add(beam);
-        this.bridge = beam;
-        this.tweens.add({
-          targets: beam,
-          alpha: 0.65,
-          duration: 1000,
-          yoyo: true,
-          repeat: -1,
-        });
-      }
-    }
   }
   objective(s: string) {
     $("#objective").textContent = s;
@@ -492,7 +448,7 @@ class Forest extends Phaser.Scene {
     this.wave?.destroy();
     this.wave = undefined;
     if (this.phase === "battle") {
-      this.bossHealth = 6;
+      this.bossHealth = 3;
       this.bossState = "idle";
       this.bossTimer = this.playTime + 2000;
       this.banner.setText("Together, try again.");
@@ -506,15 +462,6 @@ class Forest extends Phaser.Scene {
     this.lastAttack = this.time.now;
     sound.note(260);
     this.fx.slash(this.player.x, this.player.y, this.player.flipX ? -1 : 1);
-    if (
-      this.phase === "cut" &&
-      Math.abs(this.player.x - 815) < 100 &&
-      !this.player.flipX
-    ) {
-      this.openBridge(true);
-      this.phase = "crossed";
-      this.objective("Cross the fallen cedar · listen in the grove");
-    }
     this.strike?.destroy();
     this.strike = this.add
       .circle(this.player.x + 34, this.player.y, 39, 0xe4c181, 0.25)
@@ -593,7 +540,7 @@ class Forest extends Phaser.Scene {
     $("#ending h2").textContent = "THE FOREST REMEMBERS";
     window.dispatchEvent(new CustomEvent("gilgamesh-complete", { detail: 3 }));
     $("#ending-text").textContent =
-      "The cedar door will go to Enlil's sanctuary. The friends return with a victory—and a question neither can answer.";
+      "Gilgamesh and Enkidu leave with Humbaba’s head and cedar timber. Enkidu plans a door for Enlil’s temple.";
     this.objective("Episode complete · the forest remembers");
   }
   clearAttacks() {
@@ -670,7 +617,7 @@ class Forest extends Phaser.Scene {
         this.bossState = "warn";
         this.bossTimer = time + 850;
         this.banner.setText(
-          this.bossHealth <= 3
+          this.bossHealth <= 1
             ? "His arms rise. Two strikes. Watch the ground."
             : "His arms rise. Jump the root wave.",
         );
@@ -683,7 +630,7 @@ class Forest extends Phaser.Scene {
         });
       } else if (this.bossState === "warn") {
         this.bossState = "wave";
-        this.bossTimer = time + (this.bossHealth <= 3 ? 2300 : 1300);
+        this.bossTimer = time + (this.bossHealth <= 1 ? 2300 : 1300);
         this.banner.setText("Jump!");
         this.sendWave();
         this.tweens.add({
@@ -694,7 +641,7 @@ class Forest extends Phaser.Scene {
           duration: 100,
           yoyo: true,
         });
-        if (this.bossHealth <= 3) {
+        if (this.bossHealth <= 1) {
           this.secondWaveAt = time + 950;
           this.markRock(this.player.x, time);
         }
@@ -727,7 +674,7 @@ class Forest extends Phaser.Scene {
       } else open();
     }
     for (const w of this.waves) {
-      w.x -= delta * (this.bossHealth <= 3 ? 0.58 : 0.48);
+      w.x -= delta * (this.bossHealth <= 1 ? 0.58 : 0.48);
       w.shape.x = w.x;
       w.shape.rotation = Math.sin(time * 0.03) * 0.14;
       if (Math.abs(this.player.x - w.x) < 32 && this.player.y > 395)
@@ -872,41 +819,6 @@ class Forest extends Phaser.Scene {
       : 465;
     this.companion.setScale(this.player.flipX ? -0.95 : 0.95, 1);
     $("#prompt").textContent = "";
-    if (this.phase === "entry" && this.player.x > 650 && this.player.x < 860) {
-      $("#prompt").textContent = "E · Ask Enkidu about the crossing";
-      if (interact)
-        this.talk("bridge", () => {
-          if (this.narrative.story.variablesState["wounded_tree"]) {
-            this.phase = "cut";
-            this.objective("X beside the marked cedar · fell the trunk");
-          } else {
-            this.openBridge();
-            this.phase = "crossed";
-            this.objective("Jump the stepping beams · keep moving");
-          }
-        });
-    }
-
-    if (
-      this.phase === "crossed" &&
-      this.player.x > 1200 &&
-      this.checkpoint < 1200
-    ) {
-      this.checkpoint = 1250;
-      save({ checkpoint: "bridge", response: "" });
-    }
-    if (
-      this.phase === "crossed" &&
-      this.player.x > 1240 &&
-      !this.seenForest &&
-      body.blocked.down
-    ) {
-      this.seenForest = true;
-      this.talk("forest", () =>
-        this.objective("Cross the broken roots · jump gaps and thorns"),
-      );
-      return;
-    }
     if (
       this.phase === "crossed" &&
       this.player.x > 2030 &&
