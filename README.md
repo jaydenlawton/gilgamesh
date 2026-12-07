@@ -1,8 +1,10 @@
 # Gilgamesh — The Cedar Forest
 
-A browser-playable, single-player narrative platformer adapting the Cedar Forest episode of *Gilgamesh*. Built with Phaser 3.90, TypeScript, Vite, and Ink/inkjs. Original vector illustrations and synthesized sound; no external runtime services or accounts.
+A browser-playable, single-player narrative platformer adapting the Cedar Forest episode of *Gilgamesh*. Built with Phaser 3.90, TypeScript, Vite, and Ink/inkjs. Kenney CC0 pixel terrain, custom character portraits/animated rigs, and synthesized sound; no external runtime services or accounts.
 
 ## Partner handoff
+
+**Latest: [pixel art and quotation guide](docs/ART_AND_QUOTES.md)** — asset sources/licenses, character designs, reusable integration steps, and the [complete supplied quote catalogue](docs/QUOTE_CATALOGUE.md).
 
 Start with the **[design replication guide](docs/DESIGN_GUIDE.md)** for the visual system, animation API, movement settings, dialogue approach, and step-by-step process for adding another episode. Then read the [implementation report](docs/IMPLEMENTATION_REPORT.md) and [revision 2 notes](docs/REVISION_2.md).
 

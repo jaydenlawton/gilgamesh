@@ -33,6 +33,18 @@ try {
       .then((s) => s.includes("Direct quotation")))
   )
     throw Error("Quotation attribution missing");
+  if (!(await page.evaluate(() => window.cedar().textures.exists("kenney-world"))))
+    throw Error("Environment atlas missing");
+  const portraitResponse = await page.request.get(new URL("art/portraits.webp", page.url()).href);
+  if (!portraitResponse.ok()) throw Error("Portrait atlas missing");
+  if (!(await page.locator("#dialogue").getAttribute("class")).includes("cinematic"))
+    throw Error("Cinematic quotation styling missing");
+  await page.screenshot({ path: "test-results/cedar-dialogue.png" });
+  await page.locator("#choices button").click();
+  if (!(await page.locator("#line").textContent()).includes("nothing but wind"))
+    throw Error("Supplied mortality quotation missing");
+  if (!(await page.locator("#attribution").textContent()).includes("Y 142–144"))
+    throw Error("Supplied reference missing");
   async function dialogue(choice = 0) {
     for (let i = 0; i < 35; i++) {
       if (await page.locator("#dialogue").isHidden()) return;
@@ -184,7 +196,14 @@ try {
       .evaluate((el) => el.getBoundingClientRect().right)) > 390
   )
     throw Error("Narrow game viewport overflows");
+  await page.evaluate(() => window.cedar().talk("plea", () => {}));
+  if (!(await page.locator("#line").textContent()).includes("living slave"))
+    throw Error("Supplied mercy quotation missing");
   await page.screenshot({ path: "test-results/mobile.png" });
+  await page.locator("#choices button").click();
+  if ((await page.locator("#stage").getAttribute("class") || "").includes("cinematic"))
+    throw Error("Cinematic framing persists into adapted dialogue");
+  await dialogue();
   if (errors.length) throw Error(errors.join("\n"));
   console.log(
     "PASS: animated movement; attributed quotes; both crossing choices; forest/dream conversations; Shamash; six-hit battle; playable door aftermath; save/resume; damage reset; phase-two hazards; pause; narrow viewport; no browser exceptions.",

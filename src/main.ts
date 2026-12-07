@@ -101,6 +101,8 @@ class Forest extends Phaser.Scene {
   callback = () => {};
   banner!: Phaser.GameObjects.Text;
   preload() {
+    this.load.spritesheet("cast", "art/portraits.webp", { frameWidth: 216, frameHeight: 216 });
+    this.load.spritesheet("kenney-world", "art/kenney/pixel-platformer.png", { frameWidth: 18, frameHeight: 18 });
     this.load.json("map", "maps/cedar.json");
     this.load.json("story", "cedar.json");
   }
@@ -132,14 +134,20 @@ class Forest extends Phaser.Scene {
         )
         .setDepth(3);
       this.terrain.add(p);
-      this.add
-        .rectangle(r.x + r.width / 2, r.y + 3, r.width, 6, 0x87946a)
-        .setDepth(4);
-      for (let x = r.x + 15; x < r.x + r.width; x += 35)
-        this.add
-          .line(0, 0, x, r.y + 12, x + 15, r.y + 32, 0x43513a, 0.5)
-          .setOrigin(0)
-          .setDepth(4);
+      // Decorative CC0 tile art is independent from collision rectangles.
+      this.add.tileSprite(r.x, r.y, r.width / 2, r.height / 2, "kenney-world", 4)
+        .setOrigin(0).setScale(2).setTint(0x8b9c83).setDepth(3);
+      this.add.tileSprite(r.x, r.y, r.width / 2, 18, "kenney-world", 2)
+        .setOrigin(0).setScale(2).setTint(0xa7b78a).setDepth(4);
+      if (r.type === "ground") {
+        for (let x = r.x + 45; x < r.x + r.width - 24; x += 95) {
+          if (map.layers[0].objects.some((h: {type: string; x: number; width: number}) =>
+              h.type === "hazard" && x > h.x - 25 && x < h.x + h.width + 25)) continue;
+          const frame = [124, 125, 126, 128][Math.floor(x / 95) % 4];
+          this.add.image(x, r.y, "kenney-world", frame).setOrigin(0.5, 1)
+            .setScale(2).setTint(0xa7b78a).setDepth(5);
+        }
+      }
     }
     this.player = this.physics.add
       .sprite(120, 400, "hero")
@@ -267,30 +275,16 @@ class Forest extends Phaser.Scene {
       g = this.add.graphics();
     g.fillStyle(0x334b3d);
     g.fillTriangle(-62, -15, 0, -210, 68, -15);
-    g.fillStyle(0x64734f);
-    g.fillRoundedRect(-43, -145, 86, 115, 15);
-    g.fillStyle(0x9b9b67);
-    g.fillEllipse(0, -150, 100, 85);
-    g.fillStyle(0x24382e);
-    g.fillTriangle(-47, -160, -65, -215, -12, -180);
-    g.fillTriangle(47, -160, 65, -215, 12, -180);
-    g.fillStyle(0x263d32);
-    g.fillRect(-23, -154, 15, 8);
-    g.fillRect(10, -154, 15, 8);
-    g.fillStyle(0xf5d28a);
-    g.fillRect(-21, -153, 9, 4);
-    g.fillRect(12, -153, 9, 4);
-    g.lineStyle(4, 0x374b37);
-    for (let i = -30; i <= 30; i += 12) g.lineBetween(i, -130, i * 0.7, -95);
-    g.fillStyle(0x4a5b3f);
     c.add(g);
+    // The guardian's bespoke cedar-mask portrait also supplies his battlefield silhouette.
+    c.add(this.add.image(0, -10, "cast", 2).setOrigin(0.5, 1).setDisplaySize(200, 200));
     for (const side of [-1, 1]) {
       const arm = this.add
         .container(side * 48, -105)
         .setName(side < 0 ? "leftArm" : "rightArm");
       arm.add([
-        this.add.rectangle(0, 0, 22, 85, 0x61764f).setOrigin(0.5, 0),
-        this.add.circle(0, 82, 22, 0x87915f),
+        this.add.rectangle(0, 0, 22, 85, 0x655638).setOrigin(0.5, 0),
+        this.add.circle(0, 82, 22, 0x8b7548),
       ]);
       c.add(arm);
     }
@@ -353,13 +347,6 @@ class Forest extends Phaser.Scene {
         yoyo: true,
         repeat: -1,
       });
-    }
-    for (let x = 30; x < 3840; x += rand.between(50, 100)) {
-      if (x > 825 && x < 1180) continue;
-      const g = this.add.graphics().setDepth(5);
-      g.lineStyle(2, 0x6f845b, 0.7);
-      for (let j = 0; j < 5; j++)
-        g.lineBetween(x, 465, x - 20 + j * 10, 440 - rand.between(0, 15));
     }
     this.add
       .text(180, 330, "THE CEDAR FOREST", {
@@ -481,7 +468,7 @@ class Forest extends Phaser.Scene {
     this.physics.pause();
     $("#modal").hidden = false;
     $("#modal-content").innerHTML =
-      `<span class="eyebrow">CONTROLS & SOURCES</span><h2>Walk. Listen. Answer.</h2><p>A/D or arrows: move. Space/↑: jump. Release early for a short jump. E: interact or call Shamash beside Enkidu's golden light. X: strike. Escape: pause.</p><p>The story's interpretation is carried by conversations and actions during play. No quiz or final essay is required.</p><h3>Quotation labels</h3><p>Quoted lines display their source beneath the dialogue. Other speech is original adaptation. The fame fragments use Sophus Helle's 2021 book translation, verified in his article “Repeating the Unrepeatable,” p. 139 (OB Yale 148–50). The wasteland line uses the modified George/al-Rawi rendering in Helle's “Chronotope of the Threshold,” p. 195 (V 303), not his book wording.</p><p>Your supplied study packets informed the dream exchange, forest ecology, divided divine authority, Enkidu's pressure, and the cedar door. Their page ranges are reading pointers, not quotations.</p>`;
+      `<span class="eyebrow">CONTROLS & SOURCES</span><h2>Walk. Listen. Answer.</h2><p>A/D or arrows: move. Space/↑: jump. Release early for a short jump. E: interact or call Shamash beside Enkidu's golden light. X: strike. Escape: pause.</p><p>The story's interpretation is carried by conversations and actions during play. No quiz or final essay is required.</p><h3>Quotation labels</h3><p>Quoted lines display their source beneath the dialogue. Other speech is original adaptation. The fame fragments use Sophus Helle's 2021 book translation, verified in his article “Repeating the Unrepeatable,” p. 139 (OB Yale 148–50). The wasteland line uses the modified George/al-Rawi rendering in Helle's “Chronotope of the Threshold,” p. 195 (V 303), not his book wording.</p><p>The entrance and surrender also use your supplied quotations (p. 23, OB Y 142–144, last two lines; p. 49, V 172–173). These carry supplied-reference labels because the edition has not been independently checked. Terrain and plants: Kenney Pixel Platformer 1.2 (CC0). Character portraits: original AI-assisted designs for this project; animated rigs: original code.</p><p>Your supplied study packets informed the dream exchange, forest ecology, divided divine authority, Enkidu's pressure, and the cedar door. Their page ranges are reading pointers, not quotations.</p>`;
   }
 
   closeModal() {
@@ -968,7 +955,9 @@ new Phaser.Game({
   width: 960,
   height: 540,
   backgroundColor: "#183135",
-  antialias: true,
+  antialias: false,
+  pixelArt: true,
+  roundPixels: true,
   physics: {
     default: "arcade",
     arcade: { gravity: { x: 0, y: 1400 }, debug: false },

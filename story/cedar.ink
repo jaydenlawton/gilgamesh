@@ -6,7 +6,12 @@ VAR questioned = false
 === arrival ===
 # speaker: GILGAMESH
 # source: Direct quotation · Sophus Helle (2021), OB Yale 148–50; quoted in “Repeating the Unrepeatable,” p. 139.
+# cinematic: fame
 “If I die, I will only have made a name for myself:”
+# speaker: GILGAMESH
+# source: Supplied quotation excerpt · p. 23, Tablet II, Old Babylonian Y 142–144 (last two lines); edition and transcription not independently checked.
+# cinematic: mortality
+“All that we do is nothing but wind. And there you are – afraid of death!”
 # speaker: ENKIDU
 You speak of dying as if the song could stand up and take your place beside me.
 * [A name can outlast a body.]
@@ -116,7 +121,11 @@ Yes. One god has helped us overcome the guardian of another.
     -> END
 === plea ===
 # speaker: HUMBABA
-Enough. I can no longer stand against you. Let me live, and I will serve you. Take the timber you came for.
+# source: Supplied quotation · p. 49, Tablet V, lines 172–173; edition and transcription not independently checked.
+# cinematic: mercy
+“Gilgamesh, the dead man serves no lord, But the living slave works for his master.”
+# speaker: HUMBABA
+I can no longer stand against you. Let me live, and I will serve you. Take the timber you came for.
 # speaker: GILGAMESH
 You would give us the cedars?
 # speaker: HUMBABA

@@ -25,6 +25,22 @@ export class Narrative {
           ?.find((t) => t.startsWith("speaker:"))
           ?.slice(8)
           .trim() || "THE CEDAR FOREST";
+      const speaker = document.querySelector("#speaker")!.textContent || "";
+      const dialogue = document.querySelector<HTMLElement>("#dialogue")!;
+      let portrait = document.querySelector<HTMLElement>("#portrait");
+      if (!portrait) {
+        portrait = document.createElement("div");
+        portrait.id = "portrait";
+        portrait.setAttribute("aria-hidden", "true");
+        dialogue.prepend(portrait);
+      }
+      const characters: Record<string, string> = { GILGAMESH: "0%", ENKIDU: "50%", HUMBABA: "100%" };
+      portrait.hidden = !characters[speaker];
+      portrait.style.backgroundPosition = `${characters[speaker] || "0%"} bottom`;
+      dialogue.classList.toggle("has-portrait", !portrait.hidden);
+      const cinematic = this.story.currentTags?.find(t => t.startsWith("cinematic:"))?.slice(10).trim();
+      dialogue.classList.toggle("cinematic", !!cinematic);
+      document.querySelector("#stage")?.classList.toggle("cinematic", !!cinematic);
       let attribution = document.querySelector<HTMLElement>("#attribution");
       if (!attribution) {
         attribution = document.createElement("small");
@@ -42,6 +58,7 @@ export class Narrative {
       else this.button("Continue →", () => this.next());
     } else if (this.story.currentChoices.length) this.renderChoices();
     else {
+      document.querySelector("#stage")?.classList.remove("cinematic");
       this.active = false;
       document.querySelector("#dialogue")!.setAttribute("hidden", "");
       this.finish();

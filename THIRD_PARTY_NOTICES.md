@@ -11,6 +11,10 @@ Direct development dependencies: TypeScript 5.7.3 (Apache-2.0), Vite 6.4.1 (MIT)
 
 Retain package-provided LICENSE and copyright notices when redistributing dependencies. Copies of the direct runtime dependency licenses are in docs/licenses/.
 
-The project's application code, illustrations, story paraphrases, and synthesized audio were created for this repository. No third-party art, music, fonts, or Mario/Nintendo material is included. Kenney was researched but its download was blocked, so it was NOT used. The official Phaser template and examples informed framework selection, but the repository was authored independently rather than cloned from that template. Tiled is an external authoring tool/file format; its application code is not embedded. Inky is optional and is not bundled.
+The application's code, original dialogue and synthesized audio were created for this repository. The official Phaser template/examples informed selection but were not copied. Tiled is an authoring format; Inky is optional and not bundled.
 
-The literary work is the source of the adaptation; three brief attributed translation fragments are included for close reading (see docs/REVISION_2.md). All other dialogue is original adaptation. Exact edition-specific references remain an editorial task for the team.
+Art now includes **Kenney Pixel Platformer 1.2 (CC0)**: `public/art/kenney/pixel-platformer.png`, the unchanged packed terrain atlas. Its original license is alongside it. Download source, exact frames and runtime tinting are documented in [ART_AND_QUOTES.md](docs/ART_AND_QUOTES.md). Pixel Platformer Blocks and Tiny Town are recommendations only.
+
+`public/art/portraits.webp` contains original AI-assisted Gilgamesh, Enkidu and Humbaba designs generated for this project. It is separate from the CC0 assets; the generation prompt is in the art guide. Animated character rigs and parallax geometry are original code. No Nintendo material, external music or external fonts are included.
+
+The adaptation includes three previously sourced translation fragments plus two user-supplied quotation passages/excerpts. Each has its own attribution in-game. Supplied references have not been independently checked; transcription issues and all future-episode passages are preserved in [QUOTE_CATALOGUE.md](docs/QUOTE_CATALOGUE.md). All other dialogue is original adaptation.

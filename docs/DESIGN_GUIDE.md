@@ -4,6 +4,7 @@ Use the Cedar Forest revision 2 as the reference implementation. The goal is a c
 
 Read alongside:
 - [Implementation report](IMPLEMENTATION_REPORT.md): dependency inventory, architecture, setup, limitations.
+- [Art and quotations](ART_AND_QUOTES.md): current asset and quotation handoff.
 - [Revision 2](REVISION_2.md): current mechanics, quotation sources, animation/effects and validation.
 - [Episode checklist](EPISODE_CHECKLIST.md): submission/review checklist.
 
@@ -33,7 +34,7 @@ If already cloned, commit/stash your own work as appropriate, then pull main. Us
 | HUD | One objective, player resolve, encounter-specific status | Avoid crowding the screen with unrelated counters. |
 | Dialogue | Speaker, readable text, source label, choice buttons | Reuse src/narrative.ts and the CSS rather than building a second dialogue UI. |
 
-The existing artwork is original procedural illustration, not a downloaded asset pack. Do not list Kenney, Mario assets, or the Phaser starter as used art/code. They were research references only. The screenshots in docs/screenshots show the first iteration; the code and revision guide describe the current animated version.
+Revision 3 combines Kenney Pixel Platformer 1.2 terrain/vegetation (CC0), custom AI-assisted dialogue portraits, articulated original character rigs, and original parallax scenery. Read [ART_AND_QUOTES.md](ART_AND_QUOTES.md) for the exact atlas, frames, licensing, palettes, prompt and integration steps. Older screenshots are iteration 1; revision 3 screenshots are explicitly named. Mario remains a movement reference, not an asset source.
 
 ### Layer order
 

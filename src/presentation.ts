@@ -24,7 +24,7 @@ export class HeroRig {
       .triangle(-6, -25, 0, 0, 25, 0, 0, 37, royal ? 0x994f43 : 0x4f705d)
       .setOrigin(0.5, 0);
     const body = scene.add
-      .rectangle(0, 0, 28, 28, royal ? 0xc8a166 : 0x80976b)
+      .rectangle(0, 0, 28, 28, royal ? 0xb89350 : 0x6c7850)
       .setOrigin(0.5, 0);
     const head = scene.add.circle(0, -12, 10, 0xc4a476),
       hair = scene.add.rectangle(-1, -19, 20, 8, 0x2c3028),
@@ -39,7 +39,22 @@ export class HeroRig {
     axe.fillTriangle(7, 27, 24, 25, 11, 39);
     this.arm.add(axe);
     this.torso.add([body, head, hair, beard, eye, this.arm]);
-    if (royal) this.torso.add(scene.add.rectangle(0, -20, 24, 4, 0xe5bf65));
+    // Stepped curls, banded beard and woven cloth: original small-scale designs.
+    const details = scene.add.graphics();
+    details.fillStyle(0x252a23);
+    for (let y = -22; y < (royal ? -14 : 9); y += 4)
+      details.fillRect(-13 - (y % 3), y, royal ? 7 : 9, 4);
+    for (let y = -6; y < (royal ? 6 : 2); y += 3)
+      details.fillRect(-5, y, 13 - Math.max(y, 0), 2);
+    details.fillStyle(royal ? 0xe5bf65 : 0xa79c70);
+    for (let x = -12; x < 13; x += 6) details.fillRect(x, 22, 3, 5);
+    details.fillRect(-14, 17, 28, 3);
+    this.torso.add(details);
+    if (royal) {
+      this.torso.add(scene.add.rectangle(0, -20, 24, 4, 0xe5bf65));
+      this.torso.add(scene.add.rectangle(4, -20, 4, 4, 0x437784));
+      this.torso.add(scene.add.rectangle(-7, 7, 5, 19, 0x994f43));
+    }
     this.root.add([this.leftLeg, this.rightLeg, this.cape, this.torso]);
   }
   update(

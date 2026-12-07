@@ -1,6 +1,6 @@
 # Cedar Forest: implementation and teammate handoff
 
-Current build: revision 2. See [REVISION_2.md](REVISION_2.md) for the animation, difficulty, interaction, quotation, and test changes.
+Current build: revision 3. See [ART_AND_QUOTES.md](ART_AND_QUOTES.md) for current assets, character art and supplied quotations. See [REVISION_2.md](REVISION_2.md) for the animation, difficulty, interaction, quotation, and test changes.
 
 ## 1. What is delivered
 
@@ -24,7 +24,7 @@ Visual direction: illustrated forest silhouettes, layered parallax, pale sun, at
 | Browser Web Audio API | Oscillators and envelopes for optional original ambience and effects | Any downloaded music or samples |
 | Browser localStorage API | Versioned checkpoint and reflection persistence | Cross-device/cloud saves |
 
-The official Phaser Vite starter and platformer examples were research references, **not copied source templates**. No Phaser AE pack, Excalibur, GDevelop, RexUI, React, Howler, or Kenney assets are used. Kenney's download was inaccessible during implementation; all final graphics are original procedural illustrations. No image-generation tool was used. No external font or network request is required once the game assets load.
+The official Phaser Vite starter and platformer examples were research references, not copied source templates. Phaser AE, Excalibur, GDevelop, RexUI, React and Howler are not used. Revision 3 adds Kenney Pixel Platformer 1.2 terrain/vegetation (CC0) and AI-assisted character portraits; see ART_AND_QUOTES.md for the precise inventory and provenance. No external font or runtime network service is required.
 
 Sources:
 - https://github.com/phaserjs/phaser
@@ -95,7 +95,7 @@ Separate episode branches reduce conflicts in `main.ts`. Extract a shared menu/c
 
 ## 6. Literary and design decisions
 
-Most dialogue is original adaptation; three short fragments are explicitly marked quotations. See the revision guide for exact sources and the distinction between Helle’s book translation and a modified scholarly rendering. Invented bridge assistance turns friendship into a mechanic. The guardian battle presents power as effective; the plea interrupts that confidence. Three responses (listen, defer to Enkidu, seek fame) change later conversations, **not the epic's outcome**. The UI states this explicitly. The ending avoids implying that a different button could save Humbaba in this adaptation.
+Most dialogue is original adaptation; three previously sourced fragments and two supplied excerpts/passages are explicitly attributed. See the revision guide for exact sources and the distinction between Helle’s book translation and a modified scholarly rendering. Invented bridge assistance turns friendship into a mechanic. The guardian battle presents power as effective; the plea interrupts that confidence. Three responses (listen, defer to Enkidu, seek fame) change later conversations, **not the epic's outcome**. The UI states this explicitly. The ending avoids implying that a different button could save Humbaba in this adaptation.
 
 The old explanatory field notes and final essay have been removed. Conversations at the crossing, forest, dream stop, Shamash invocation, plea, and cedar door carry the interpretation. The supplied I–VI / VII–XII packets informed these interactions; they are not primary text. Source tags distinguish verified fragments from invented dialogue. The custom combat and crossing belong in the artist’s statement as interpretive decisions.
 
