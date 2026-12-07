@@ -1,9 +1,6 @@
-import { defineConfig } from "vite";
+import { defineConfig } from 'vite';
+
 export default defineConfig({
-  base: "./",
-  build: {
-    rollupOptions: {
-      output: { manualChunks: { phaser: ["phaser"], ink: ["inkjs"] } },
-    },
-  },
+  base: './',
+  build: { chunkSizeWarningLimit: 2000 },
 });

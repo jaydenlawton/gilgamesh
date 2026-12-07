@@ -1,62 +1,85 @@
-# Gilgamesh / ten episodes
+# Gilgamesh
 
-A small retro browser platformer adapting the epic from the king's rule in Uruk to his return to its walls. Built with Phaser, TypeScript, Vite and Ink. Painted Mesopotamian scenery and animated characters, pixelfx effects, recorded music and ambience, and a clay-tablet interface with bundled serif fonts. Dialogue occupies a separate panel above the playfield.
+A short retro platformer that retells *The Epic of Gilgamesh* in seven episodes. It's our creative response for the course: instead of writing an essay, we made a game, so that the player has to *do* the things the epic is about. You take the young men of Uruk from their fathers, you lose a wrestling match that nobody can win, you try to stay awake and can't.
 
-## Run
+Made with [Phaser 3](https://phaser.io), [Ink](https://www.inklestudios.com/ink/) for the dialogue, and open-source art and sound (see [CREDITS.md](CREDITS.md)).
+
+## Running it
+
+You need Node.js 18 or newer.
 
 ```
-git pull origin main
 npm install
 npm run dev
 ```
 
-Open the URL Vite prints (normally http://localhost:5173). Select an episode and press Begin. All ten are available immediately. Sound is optional.
+Then open the address Vite prints (usually http://localhost:5173). `npm run build` makes a static version in `dist/` that you can put on any web host.
 
-Arrows/A-D move; Up/Space jumps; E speaks/interacts; X uses strength; Down/S descends during the dive; Escape pauses. Touch controls are provided.
+## Controls
 
-## Partner handoff
+| key | action |
+|---|---|
+| ← → or A D | walk |
+| ↑, W or Space | jump |
+| E | talk / interact |
+| X | use strength (strike, push) |
+| Space / Enter | next line of dialogue, ↑ ↓ to pick a choice |
+| M | mute |
+| Esc | back to the episode list |
 
-Start with the **[full campaign and retro design guide](docs/CAMPAIGN_GUIDE.md)**: all ten episode mechanics, code ownership, dependencies, art conventions, quotation handling, persistence, test commands and limitations.
+All seven episodes can be played from the start. Each takes about 3–5 minutes.
 
-- [Compact story revision](docs/SHORT_STORY_REVISION.md): shorter routes, plain dialogue, plot corrections and teammate editing rules.
-- [Quotation catalogue](docs/QUOTE_CATALOGUE.md): supplied passages, references, excerpts and transcription flags.
-- [Visual and audio overhaul](docs/VISUAL_AUDIO_OVERHAUL.md): current art architecture, audio mixer, asset credits and verification.
-- [Asset provenance](docs/ART_AND_QUOTES.md): used Kenney files/licenses and current character workflow.
-- [Third-party notices](THIRD_PARTY_NOTICES.md).
-- [Original Cedar architecture](docs/IMPLEMENTATION_REPORT.md) and [design guide](docs/DESIGN_GUIDE.md): historical details, superseded where the campaign guide says otherwise.
+## The episodes
 
-## Episodes
+Each episode matches one section of our reading notes. The quotes appear in a parchment box with the page, tablet and line numbers underneath. Everything else characters say is our own plain retelling, so it's easy to follow what's happening.
 
-1. The King of Uruk
-2. Out of the Wild
-3. An Equal at the Door
-4. The Cedar Forest
-5. The Bull of Heaven
-6. What Strength Cannot Do
-7. Alone in the Wild
-8. The Farther Shore
-9. The Flood / The Sleep
-10. The Plant / The Wall
+| # | Episode | Tablets | What you do | Quotes |
+|---|---|---|---|---|
+| 1 | The King of Uruk | I | As Gilgamesh, take three young men from their families to build the wall. If you let one go home, another son takes his place. The people pray, and the gods make Enkidu. | p. 5 (I 67–70), p. 6 (I 88–89), p. 6 (I 97–98) |
+| 2 | An Equal | I–II | Gilgamesh dreams of a rock from the sky he can't lift. Enkidu runs with the gazelles until Shamhat gives him bread and beer, and then the herd runs from him. At the wedding house you wrestle Gilgamesh, and the match always ends even. | p. 12 (first dream), p. 19 (II 215–216), p. 19 (II 219–220), p. 19 (Schøyen) |
+| 3 | The Cedar Forest | II–V | Climb through the forest with Enkidu. When he's afraid, Gilgamesh answers with his speech about fame. You can only beat Humbaba by calling on Shamash. Then Humbaba begs, and you choose, but the epic's ending stays the same. | p. 23 (OB Yale 142–144), p. 49 (V 172–173) |
+| 4 | The Bull of Heaven | VI–VII | Refuse Ishtar (both answers end in a refusal), then dodge the Bull while Enkidu grabs its tail. You win, and that's why the gods decide Enkidu has to die. | p. 59 (VI 156–157), p. 61 (VII Hittite prose) |
+| 5 | Grief and the Journey | VII–X | At Enkidu's sickbed, X (strength) does nothing; you can only stay with him. Then Gilgamesh walks alone through the wild: lions, the scorpion guardian, twelve hours of darkness inside Mount Mashu, Siduri, and the Waters of Death. | p. 72 (VIII 46–49), p. 80 (IX 3–5), p. 98 (X 297–300) |
+| 6 | The Flood and the Sleep | XI | Play Utnapishtim's flood story and climb the boat before the water rises. Then the sleep test: tap as fast as you want, and sleep still wins. A loaf of bread appears for every day he sleeps. | p. 107 (XI 210–211) |
+| 7 | The Plant and the Wall | XI | Dive for the plant. A snake takes it while you bathe, and you can chase it but never catch it. The game ends on the wall of Uruk, built by the same young men from episode 1. | p. 111 (XI 311–313), p. 112 (XI 323–326) |
 
-All ten episodes are compact scenes. Cedar has a short approach and a three-strike encounter. Conversations teach through actions and consequences; quotations show references. Illness, sleep and serpent loss preserve the epic's fixed outcomes.
+### Design notes
 
-## Build and check
+- **Rules that teach the reading.** We tried to make the important ideas happen through what the player does, not through explanation. The power episode only lets you progress by taking people. The friendship episode has a fight with no winner. The sleep test is impossible on purpose. The serpent is faster than you.
+- **Fixed outcomes.** Some choices (sparing Humbaba, answering Ishtar) are yours, but the story still goes where the epic goes. Sparing Humbaba gets remembered at Enkidu's deathbed, which is our way of showing that Gilgamesh can't undo what has been done.
+- **Retro on purpose.** Simple tiles, pixel characters and a text box. The game should look like something two students could make, and it is.
+
+## Project layout
 
 ```
-npm run story
-npm test
-npm run build
-npm run test:browser
-npm run test:campaign
-npm run test:presentation
+src/
+  main.ts                 game setup
+  config.ts               episode list, screen size, saved progress
+  story/gilgamesh.ink     ALL the dialogue and quotes (one knot per conversation)
+  scenes/
+    BootScene.ts          loads assets, creates animations
+    TitleScene.ts         episode select
+    EpisodeScene.ts       shared code: level, player, dialogue, HUD, helpers
+    CreditsScene.ts
+  episodes/Ep1Uruk.ts … Ep7Wall.ts   one file per episode
+  systems/
+    Level.ts              builds tilemaps from a character grid
+    Actor.ts, Player.ts   characters and controls
+    Dialogue.ts           runs Ink knots in a text box
+public/assets/            tiles, character sheets, music, sound effects
+scripts/check-story.mjs   compiles the Ink file and lists every quote
 ```
 
-`npm run story` compiles both Ink sources. `dist/` contains the static build. Browser tests use bundled Chromium on Linux; on macOS/Windows, run `npx playwright install chromium` first.
+### Editing the story
 
-Completion and last episode persist locally. New chapters restart from their opening after reload; Cedar uses a new checkpoint/Ink save key for the shortened story. Browser tests accelerate some travel and encounters; human difficulty balancing still needs normal playtesting.
+All the text is in `src/story/gilgamesh.ink`. Each `=== knot ===` is one conversation. Lines look like `Speaker: text`. A quote is tagged like this:
 
-## Current screenshots
+```
+Enkidu: I would do the same to you... #quote #ref:p. 59 · Tablet VI, ll. 156–157
+```
 
-![Uruk](docs/screenshots/painted-uruk.png)
+` / ` inside a quote starts a new verse line. Run `npm run check-story` after editing to make sure it still compiles. You can also open the file in [Inky](https://github.com/inkle/inky) to test the conversations on their own.
 
-![Cedar Forest encounter](docs/screenshots/painted-cedar.png)
+## Notes on the quotes
+
+The quotes are typed from our class edition. While putting them into the game we fixed a few typos from our notes ("Enkidy", "Giglamesh", "nev er", "hastedned", "hte", "Clib the wall of Urul"). In the Old Babylonian Cedar Forest line we wrote "the days of men are **numbered**" where our notes had "numbers". Please check that one against the book.
