@@ -5,6 +5,7 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
   speed = 90;
   private target: number | null = null;
   private arrive: (() => void) | null = null;
+  private stuckFor = 0;
   private busyAnim = false; // true while slash/fall plays so walk/idle don't override it
   lying = false;
 
@@ -82,9 +83,15 @@ export class Actor extends Phaser.Physics.Arcade.Sprite {
     if (!this.body) return;
     if (this.target !== null) {
       const dx = this.target - this.x;
+      const body = this.body as Phaser.Physics.Arcade.Body;
+      // walking into a wall? give up after a moment so a cutscene can never get stuck
+      const blocked = dx < 0 ? body.blocked.left : body.blocked.right;
+      this.stuckFor = blocked ? this.stuckFor + delta : 0;
       // close enough this frame? snap to the target so we never overshoot back and forth
-      if (Math.abs(dx) <= Math.max(3, (this.speed * delta) / 1000)) {
-        this.x = this.target;
+      const close = Math.abs(dx) <= Math.max(3, (this.speed * delta) / 1000);
+      if (close || this.stuckFor > 600) {
+        if (close) this.x = this.target;
+        this.stuckFor = 0;
         this.stopMoving();
         const done = this.arrive;
         this.arrive = null;

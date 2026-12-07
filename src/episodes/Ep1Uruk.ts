@@ -131,9 +131,16 @@ export class Ep1Uruk extends EpisodeScene {
     this.setObjective('');
     const crew = this.followers;
     this.followers = [];
-    crew.forEach((c) => c.setVelocityX(0));
-    await this.player.moveTo(80 * TILE, 130);
-    this.player.face('right');
+    // line everyone up left of the building site first, so nobody gets walled in by the new bricks
+    await this.fadeCut(() => {
+      this.player.stopMoving();
+      this.player.setPosition(80 * TILE, this.player.y).face('right');
+      crew.forEach((c, i) => {
+        c.stopMoving();
+        c.setPosition((84 + i) * TILE, this.player.y);
+        c.face('right');
+      });
+    });
 
     // each young man builds one step, then collapses
     const steps = [
@@ -143,8 +150,6 @@ export class Ep1Uruk extends EpisodeScene {
     ];
     for (let i = 0; i < 3; i++) {
       const f = crew[i];
-      await f.moveTo((84 + i) * TILE, 120);
-      f.face('right');
       for (let row = 16; row >= steps[i].top; row--) {
         f.strike('thrust');
         this.level.setBrick(steps[i].col, row, true);
