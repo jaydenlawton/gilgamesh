@@ -90,7 +90,7 @@ Narrator: Gilgamesh doesn't want to own it any more. He wants to hold it.
 Narrator: Gilgamesh wakes up and goes to his mother, the wise goddess Ninsun.
 Gilgamesh: Mother, I had a dream. A rock fell from the sky. I tried to lift it, but it was too heavy for me.
 Gilgamesh: All of Uruk crowded around it. I held it the way you hold someone you love. I carried it to you...
-Gilgamesh: And you declared it my equal! #quote #ref:Page 12 - Tablet I, Gilgamesh's first dream, between lines 255-260
+Gilgamesh: And you declared it my equal! #quote #ref:Page 12 - Tablet I, lines 255-260
 Ninsun: The rock is a person, my son. A strong companion is coming, someone who will save his friend.
 Ninsun: You will love him, and he will never leave you.
 -> END
@@ -148,7 +148,7 @@ The Epic: They took hold of each other, butting like bulls: / the door broke, th
 Narrator: Neither of them can win. Finally Gilgamesh stops and lets go.
 Enkidu: Your mother made you strong. There's nobody else like you.
 Gilgamesh: There is now. You're the rock from my dream.
-Gilgamesh: I have a friend and advisor, / Just as I saw in my dreams! #quote #ref:Page 19 - Schoyen manuscript passage, beginning at line 1
+Gilgamesh: I have a friend and advisor, / Just as I saw in my dreams! #quote #ref:Page 19 - Tablet II, line 1
 Narrator: They hug each other, and they become friends.
 -> END
 
@@ -170,7 +170,7 @@ Enkidu: My arms are shaking. Gilgamesh, let's go back. We don't have to do this.
 + [Are you afraid?]
     Enkidu: Yes.
 - Gilgamesh: Only the gods live forever. The rest of us get a few years.
-Gilgamesh: But the days of men are numbered, / All that we do is nothing but wind. / And there you are – afraid of death! #quote #ref:Page 23 - Tablet II, Old Babylonian version, Y 142-144
+Gilgamesh: But the days of men are numbered, / All that we do is nothing but wind. / And there you are – afraid of death! #quote #ref:Page 23 - Tablet II, lines 142-144
 Enkidu: ...All right. We go on together.
 -> END
 
@@ -234,7 +234,7 @@ Narrator: The city celebrates. Gilgamesh and Enkidu ride through the streets and
 
 === ep4_council ===
 Narrator: That night, the gods meet. Humbaba is dead, and now the Bull of Heaven too. Somebody has to pay.
-The gods: Enkidu will die, but Gilgamesh will not die. #quote #ref:Page 61 - Tablet VII, opening Hittite prose version
+The gods: Enkidu will die, but Gilgamesh will not die. #quote #ref:Page 61 - Tablet VII
 -> END
 
 === ep4_dream ===
